@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -50,7 +50,8 @@
       "jobTitle": "Professor de espanhol — Licenciado em Educação",
       "sameAs": [
         "https://www.instagram.com/idiomaswebespanol/",
-        "https://www.youtube.com/@idiomasweb"
+        "https://www.youtube.com/@idiomasweb",
+        "https://www.tiktok.com/@idiomaswebesp"
       ]
     },
     "hasCourseInstance": {
@@ -169,6 +170,9 @@ nav.main a:hover,nav.main a.on{color:var(--green);background:rgba(30,91,79,.07);
 .channel-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
 .channel-links a{font-size:.84rem;font-weight:700;text-decoration:none;border:1px solid var(--line);background:#fff9;border-radius:999px;padding:9px 13px;color:var(--ink)}
 .channel-links a:hover{border-color:var(--green);color:var(--green)}
+.channel-links a,.foot-social a{display:inline-flex;align-items:center;gap:8px}
+.icon{width:18px;height:18px;flex:0 0 18px;display:inline-block;vertical-align:-3px}
+.icon-lg{width:20px;height:20px;flex:0 0 20px}
 
 /* barra de confiança */
 .trustbar{border-bottom:1px solid var(--line-soft);background:var(--green-dark);color:#F5EFE1}
@@ -376,11 +380,12 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
       <span><b>Jonathan Mendoza</b><small>Programas de Español · Lic. en Educación</small></span>
     </a>
 
-    <nav class="main" id="mainNav" aria-label="Navegação principal">
-      <a href="#pacotes">Pacotes</a>
+        <nav class="main" id="mainNav" aria-label="Navegação principal">
       <a href="#metodo">Método</a>
-      <a href="#niveis">Níveis</a>
+      <a href="#professor">Professor</a>
       <a href="#depoimentos">Depoimentos</a>
+      <a href="#teste">Teste grátis</a>
+      <a href="#pacotes">Pacotes</a>
       <a href="#faq">Perguntas</a>
     </nav>
 
@@ -400,7 +405,7 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
         <div class="kicker">Aulas particulares de espanhol online · para brasileiros</div>
         <h1>Fale espanhol <em>sem portunhol</em> — com um plano, não com sorte.</h1>
         <span class="eyebrow-es" lang="es">Aprender español con método, no con suerte.</span>
-        <p class="lead">Aulas particulares online, <strong>1 a 1 e de 60 minutos</strong>, com material visual próprio e um caminho fechado do <strong>A1 ao C1</strong>: você sabe quantas aulas, quantas semanas e quanto custa cada nível <em>antes</em> de começar. A partir de <strong>R$ 50 por aula</strong> no pacote de 10. Sem matrícula, sem livro caro, sem taxa escondida.</p>
+        <p class="lead">Aulas particulares online, <strong>1 a 1 (60 min)</strong>, com material visual próprio e um plano fechado do <strong>A1 ao C1</strong>. Você sabe quantas aulas, quanto tempo e quanto custa <em>antes</em> de começar. A partir de <strong>R$ 50/aula</strong> no pacote de 10 — sem matrícula e sem livro caro.</p>
 
         <div class="hero-ctas">
           <a class="btn btn-primary" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20garantir%20o%20pacote%20de%2010%20aulas%20(R%24%20500).%20Meu%20objetivo%20%C3%A9%3A%20%20%20.%20Posso%20fazer%20%20%20aula(s)%20por%20semana.%20%5Borigem%3A%20site-hero-pack10%5D" target="_blank" rel="noopener" data-wa="pack10" data-seccion="hero">Garantir meu pacote de 10 →</a>
@@ -426,9 +431,19 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
           </div>
         </div>
         <div class="spanish-note"><strong>ES · Demonstração rápida:</strong> <b lang="es">«Mucho gusto. ¿En qué puedo ayudarte hoy?»</b><br>Você entendeu? Ótimo. Agora vamos fazer você <strong>falar</strong> assim, sem travar.</div>
-        <div class="channel-links">
-          <a href="https://www.youtube.com/@idiomasweb" target="_blank" rel="noopener" data-track="hero_youtube">▶ YouTube @idiomasweb</a>
-          <a href="https://www.instagram.com/idiomaswebespanol/" target="_blank" rel="noopener" data-track="hero_instagram">◎ Instagram @idiomaswebespanol</a>
+                <div class="channel-links" aria-label="Redes sociais">
+          <a href="https://www.youtube.com/@idiomasweb" target="_blank" rel="noopener" data-track="hero_youtube" aria-label="YouTube">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .6 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.3.5 9.3.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5v-7l6.3 3.5-6.3 3.5Z"/></svg>
+            YouTube
+          </a>
+          <a href="https://www.instagram.com/idiomaswebespanol/" target="_blank" rel="noopener" data-track="hero_instagram" aria-label="Instagram">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7Zm0 2h10c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3Zm11 1.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></svg>
+            Instagram
+          </a>
+          <a href="https://www.tiktok.com/@idiomaswebesp" target="_blank" rel="noopener" data-track="hero_tiktok" aria-label="TikTok">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14 3h2.2c.3 1.7 1.3 3.2 2.8 4.1 1 .6 2.1 1 3.3 1V10.5c-1.8 0-3.6-.5-5.1-1.5l-.1-.1V16a6 6 0 1 1-6-6c.4 0 .8 0 1.2.1V12.4a3.7 3.7 0 0 0-1.2-.2 3.8 3.8 0 1 0 3.8 3.8V3Z"/></svg>
+            TikTok
+          </a>
         </div>
         <div id="videoSlot"></div>
       </div>
@@ -553,26 +568,39 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
     </div>
   </section>
 
-  <!-- ================= NÍVEIS ================= -->
-  <section class="alt" id="niveis">
+  <!-- ================= PROFESSOR ================= -->
+  <section class="alt" id="professor">
     <div class="wrap">
-      <div class="kicker">Seu caminho · Marco Comum Europeu de Referência (MCER)</div>
-      <h2>Do A1 ao C1: quanto tempo e <em>quanto custa</em></h2>
-      <p class="lead">Cada nível é um bloco fechado de aulas, semanas e investimento. Nada de mensalidade sem fim: você sempre sabe onde está e quanto falta.</p>
-
-      <div class="level-grid">
-        <article class="level rv"><div class="code">A1</div><div class="name">Básico · Acesso</div><h3>Do zero à primeira conversa</h3><p>Apresentar-se, falar da rotina, de gostos e da profissão com estruturas essenciais no presente.</p><div class="facts">20 aulas · 16–24 semanas<b>R$ 1.000</b>2 pacotes de 10</div></article>
-        <article class="level rv"><div class="code">A2</div><div class="name">Básico · Plataforma</div><h3>O espanhol do dia a dia</h3><p>Contar experiências no passado, fazer planos e resolver situações cotidianas de viagem e trabalho.</p><div class="facts">30 aulas · 24–36 semanas<b>R$ 1.500</b>3 pacotes de 10</div></article>
-        <article class="level hero-level rv"><div class="code">B1</div><div class="name">Intermediário · Limiar</div><h3>Do portunhol ao espanhol correto</h3><p>Correção direcionada da interferência do português para opinar, justificar e se virar em viagens.</p><div class="facts">40 aulas · 32–48 semanas<b>R$ 2.000</b>4 pacotes de 10</div></article>
-        <article class="level rv"><div class="code">B2</div><div class="name">Intermediário · Independente</div><h3>Fluência para o trabalho</h3><p>Entender textos complexos, conversar com naturalidade e defender ideias com argumentos claros.</p><div class="facts">50 aulas · 40–56 semanas<b>R$ 2.500</b>5 pacotes de 10</div></article>
-        <article class="level rv"><div class="code">C1</div><div class="name">Avançado · Domínio operativo</div><h3>Espanhol de precisão</h3><p>Fluência flexível para fins sociais, acadêmicos e profissionais, com matizes e expressões idiomáticas.</p><div class="facts">60 aulas · 48–68 semanas<b>R$ 3.000</b>6 pacotes de 10</div></article>
-      </div>
-
-      <div class="path-note rv">
-        <div class="big" aria-hidden="true">⏱️</div>
-        <div>
-          <p><strong>Como ler estes tempos:</strong> as semanas consideram 1 aula por semana; com 2 aulas semanais, caem aproximadamente pela metade. São estimativas de plano baseadas nas horas guiadas por nível do MCER/Instituto Cervantes e no formato individual — seu resultado depende de frequência, presença e prática entre aulas. O caminho completo A1 → C1 soma cerca de 200 aulas, sempre pacote a pacote. Já está no C2? Há manutenção avançada em pacotes de 4 aulas.</p>
-          <p class="small">Não sabe onde você entra neste caminho? Faça o teste abaixo antes de escolher qualquer pacote.</p>
+      <div class="kicker">Seu professor</div>
+      <h2>Aprenda com quem estuda <em>como brasileiros aprendem</em></h2>
+      <div class="teacher-grid">
+        <div class="teacher-photo2 rv">
+          <div class="photo-fallback" aria-hidden="true"><div class="mono-big">JM</div><p lang="es">Español con método — y con material que se ve.</p></div>
+          <img src="foto-jonathan.jpg" width="720" height="774" loading="lazy" alt="Retrato de Jonathan Mendoza, Licenciado em Educação e professor de espanhol online" onerror="this.remove()">
+        </div>
+        <div class="rv">
+          <h3 style="font-size:1.8rem">Jonathan Mendoza</h3>
+          <p><strong>Licenciado em Educação</strong> · Especialista em Conteúdo Pedagógico Multimídia</p>
+          <p>Aprender um idioma não precisa ser decorar listas infinitas de regras. Minha metodologia une rigor pedagógico, ferramentas interativas e recursos visuais feitos sob medida para que você avance com clareza, ritmo e confiança.</p>
+          <p>Acompanho profissionais e estudantes a perder o medo de falar, superar a interferência do português e dominar o espanhol de uso real — da primeira conversa à precisão profissional do C1.</p>
+                    <div class="channel-links" aria-label="Redes sociais">
+            <a href="https://www.youtube.com/@idiomasweb" target="_blank" rel="noopener" data-track="professor_youtube" aria-label="YouTube">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .6 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.3.5 9.3.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5v-7l6.3 3.5-6.3 3.5Z"/></svg>
+              YouTube
+            </a>
+            <a href="https://www.instagram.com/idiomaswebespanol/" target="_blank" rel="noopener" data-track="professor_instagram" aria-label="Instagram">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7Zm0 2h10c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3Zm11 1.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></svg>
+              Instagram
+            </a>
+            <a href="https://www.tiktok.com/@idiomaswebesp" target="_blank" rel="noopener" data-track="professor_tiktok" aria-label="TikTok">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14 3h2.2c.3 1.7 1.3 3.2 2.8 4.1 1 .6 2.1 1 3.3 1V10.5c-1.8 0-3.6-.5-5.1-1.5l-.1-.1V16a6 6 0 1 1-6-6c.4 0 .8 0 1.2.1V12.4a3.7 3.7 0 0 0-1.2-.2 3.8 3.8 0 1 0 3.8 3.8V3Z"/></svg>
+              TikTok
+            </a>
+          </div>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20garantir%20o%20pacote%20de%2010%20aulas%20(R%24%20500).%20%5Borigem%3A%20site-professor-pack10%5D" target="_blank" rel="noopener" data-wa="pack10" data-seccion="professor">Começar com o pacote de 10 →</a>
+            <a class="btn btn-secondary" href="#teste">Primeiro, descobrir meu nível</a>
+          </div>
         </div>
       </div>
     </div>
@@ -600,78 +628,18 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
     </div>
   </section>
 
-  <!-- ================= PACOTES ================= -->
-  <section class="alt" id="pacotes">
-    <div class="wrap">
-      <div class="pricing-head">
-        <div>
-          <div class="kicker">Pacotes e preços · sem letra miúda</div>
-          <h2>Escolha seu pacote. O preço por aula cai para <em>R$ 50</em>.</h2>
-          <p class="lead">A aula é sempre a mesma: 60 minutos, individual, online e com material incluído. O que muda é quantas sessões você garante — e quanto economiza por aula.</p>
-        </div>
-        <aside class="no-pay rv">
-          <b>O que você NÃO paga à parte</b>
-          <ul><li>Matrícula</li><li>Livros obrigatórios</li><li>Material didático</li><li>Taxa de manutenção/plataforma</li></ul>
-        </aside>
+  <!-- ================= TIKTOK STRIP ================= -->
+  <section class="alt" style="padding:28px 0;border-bottom:1px solid var(--line-soft)">
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+      <div>
+        <p style="margin:0;font-size:1rem;color:var(--ink)"><strong>Aprenda de graça no TikTok:</strong> <span style="color:var(--soft)">dicas rápidas de espanhol para brasileiros, sem portunhol.</span></p>
       </div>
-
-      <div class="packages">
-        <article class="pack rv">
-          <span class="for">Para provar ou manter o nível</span>
-          <h3>Pacote 4 aulas</h3>
-          <div class="price">R$ 240</div>
-          <div class="per">R$ 60 por aula · 4 × 60 min · 1 a 1 online</div>
-          <ul><li>Material interativo incluído</li><li>Exercícios revisados no WhatsApp</li><li>Validade: 6 semanas</li><li>Pix, Wise ou a combinar</li></ul>
-          <a class="btn btn-secondary btn-block" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20come%C3%A7ar%20com%20o%20pacote%20de%204%20aulas%20(R%24%20240).%20Meu%20objetivo%20%C3%A9%3A%20%20%20.%20%5Borigem%3A%20site-pack4%5D" target="_blank" rel="noopener" data-wa="pack4" data-seccion="pacotes">Começar com 4 aulas</a>
-        </article>
-
-        <article class="pack featured rv">
-          <span class="badge">O mais escolhido · −17% por aula</span>
-          <span class="for">Para fechar um trecho do seu nível</span>
-          <h3>Pacote 10 aulas</h3>
-          <div class="price">R$ 500</div>
-          <div class="per"><strong>R$ 50 por aula</strong> · 10 × 60 min · 1 a 1 online</div>
-          <span class="save">Economize R$ 100 vs. aula avulsa de R$ 60</span>
-          <ul><li>Material interativo incluído</li><li>Exercícios revisados no WhatsApp</li><li>Feedback ao final de cada aula</li><li>Validade: 12 semanas</li><li>Melhor preço por aula</li></ul>
-          <a class="btn btn-primary btn-block" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20garantir%20o%20pacote%20de%2010%20aulas%20(R%24%20500).%20Meu%20objetivo%20%C3%A9%3A%20%20%20.%20Posso%20fazer%20%20%20aula(s)%20por%20semana.%20%5Borigem%3A%20site-pack10%5D" target="_blank" rel="noopener" data-wa="pack10" data-seccion="pacotes">Garantir o pacote de 10 →</a>
-          <p class="cta-note" style="text-align:center">Você confirma disponibilidade e pagamento no WhatsApp, sem compromisso antes disso.</p>
-        </article>
-
-        <article class="pack rv">
-          <span class="for">Para avançar um trecho curto</span>
-          <h3>Pacote 8 aulas</h3>
-          <div class="price">R$ 440</div>
-          <div class="per">R$ 55 por aula · 8 × 60 min · 1 a 1 online</div>
-          <span class="save">Economize R$ 40 (−8% por aula)</span>
-          <ul><li>Material interativo incluído</li><li>Exercícios revisados no WhatsApp</li><li>Validade: 10 semanas</li><li>Pix, Wise ou a combinar</li></ul>
-          <a class="btn btn-secondary btn-block" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20o%20pacote%20de%208%20aulas%20(R%24%20440).%20Meu%20objetivo%20%C3%A9%3A%20%20%20.%20%5Borigem%3A%20site-pack8%5D" target="_blank" rel="noopener" data-wa="pack8" data-seccion="pacotes">Escolher 8 aulas</a>
-        </article>
-      </div>
-
-      <div class="why10 rv">
-        <div>
-          <h3>Por que quase todo mundo fecha o de 10?</h3>
-          <p>São só <strong style="color:#fff">R$ 60 a mais</strong> que o pacote de 8: as duas aulas extras saem por R$ 30 cada, metade do preço avulso. É o formato de quem quer chegar longe sem parar todo mês para renovar.</p>
-        </div>
-        <a class="btn btn-primary" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20garantir%20o%20pacote%20de%2010%20aulas%20(R%24%20500).%20%5Borigem%3A%20site-porque10%5D" target="_blank" rel="noopener" data-wa="pack10" data-seccion="porque10">Quero o de 10 →</a>
-      </div>
-
-      <div class="compare-mini" aria-label="Resumo dos preços">
-        <table>
-          <thead><tr><th>Opção</th><th>Aulas</th><th>Ideal para</th><th>Investimento</th><th>Por aula</th></tr></thead>
-          <tbody>
-            <tr><td>Pacote 4</td><td>4 × 60 min</td><td>Provar as aulas ou manter o nível</td><td>R$ 240</td><td>R$ 60</td></tr>
-            <tr><td>Pacote 8</td><td>8 × 60 min</td><td>Avançar um trecho curto</td><td>R$ 440</td><td>R$ 55</td></tr>
-            <tr><td>Pacote 10 ★</td><td>10 × 60 min</td><td>Fechar um trecho do nível pagando menos</td><td>R$ 500</td><td><strong>R$ 50</strong></td></tr>
-            <tr><td>Um nível (ex.: A1)</td><td>20 × 60 min</td><td>Completar um nível MCER</td><td>desde R$ 1.000</td><td>R$ 50</td></tr>
-            <tr><td>Diagnóstico</td><td>1 × 45 min</td><td>Definir nível e plano exatos</td><td>R$ 50*</td><td>—</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="small">*100% aproveitado como crédito no primeiro pacote se você fechar em até 7 dias. Pagamento por Pix, Wise ou outra forma combinada; a vaga é confirmada após o pagamento do pacote ou da primeira parte, se dividido em dois pagamentos.</p>
+      <a class="btn btn-secondary" href="https://www.tiktok.com/@idiomaswebesp" target="_blank" rel="noopener" data-track="strip_tiktok" aria-label="Ver TikTok @idiomaswebesp" style="width:auto;min-height:44px">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14 3h2.2c.3 1.7 1.3 3.2 2.8 4.1 1 .6 2.1 1 3.3 1V10.5c-1.8 0-3.6-.5-5.1-1.5l-.1-.1V16a6 6 0 1 1-6-6c.4 0 .8 0 1.2.1V12.4a3.7 3.7 0 0 0-1.2-.2 3.8 3.8 0 1 0 3.8 3.8V3Z"/></svg>
+        Ver TikTok @idiomaswebesp
+      </a>
     </div>
   </section>
-
   <!-- ================= TESTE + DIAGNÓSTICO ================= -->
   <section id="teste">
     <div class="wrap">
@@ -799,36 +767,105 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
     </div>
   </section>
 
-  <!-- ================= PROFESSOR ================= -->
-  <section class="alt" id="professor">
+  <!-- ================= NÍVEIS ================= -->
+  <section class="alt" id="niveis">
     <div class="wrap">
-      <div class="kicker">Seu professor</div>
-      <h2>Aprenda com quem estuda <em>como brasileiros aprendem</em></h2>
-      <div class="teacher-grid">
-        <div class="teacher-photo2 rv">
-          <div class="photo-fallback" aria-hidden="true"><div class="mono-big">JM</div><p lang="es">Español con método — y con material que se ve.</p></div>
-          <img src="foto-jonathan.jpg" width="720" height="774" loading="lazy" alt="Retrato de Jonathan Mendoza, Licenciado em Educação e professor de espanhol online" onerror="this.remove()">
-        </div>
-        <div class="rv">
-          <h3 style="font-size:1.8rem">Jonathan Mendoza</h3>
-          <p><strong>Licenciado em Educação</strong> · Especialista em Conteúdo Pedagógico Multimídia</p>
-          <p>Aprender um idioma não precisa ser decorar listas infinitas de regras. Minha metodologia une rigor pedagógico, ferramentas interativas e recursos visuais feitos sob medida para que você avance com clareza, ritmo e confiança.</p>
-          <p>Acompanho profissionais e estudantes a perder o medo de falar, superar a interferência do português e dominar o espanhol de uso real — da primeira conversa à precisão profissional do C1.</p>
-          <div class="channel-links">
-            <a href="https://www.youtube.com/@idiomasweb" target="_blank" rel="noopener" data-track="professor_youtube">▶ Canal no YouTube: @idiomasweb</a>
-            <a href="https://www.instagram.com/idiomaswebespanol/" target="_blank" rel="noopener" data-track="professor_instagram">◎ Instagram: @idiomaswebespanol</a>
-          </div>
-          <div class="hero-ctas">
-            <a class="btn btn-primary" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20garantir%20o%20pacote%20de%2010%20aulas%20(R%24%20500).%20%5Borigem%3A%20site-professor-pack10%5D" target="_blank" rel="noopener" data-wa="pack10" data-seccion="professor">Começar com o pacote de 10 →</a>
-            <a class="btn btn-secondary" href="#teste">Primeiro, descobrir meu nível</a>
-          </div>
+      <div class="kicker">Seu caminho · Marco Comum Europeu de Referência (MCER)</div>
+      <h2>Do A1 ao C1: quanto tempo e <em>quanto custa</em></h2>
+      <p class="lead">Cada nível é um bloco fechado de aulas, semanas e investimento. Nada de mensalidade sem fim: você sempre sabe onde está e quanto falta.</p>
+
+      <div class="level-grid">
+        <article class="level rv"><div class="code">A1</div><div class="name">Básico · Acesso</div><h3>Do zero à primeira conversa</h3><p>Apresentar-se, falar da rotina, de gostos e da profissão com estruturas essenciais no presente.</p><div class="facts">20 aulas · 16–24 semanas<b>R$ 1.000</b>2 pacotes de 10</div></article>
+        <article class="level rv"><div class="code">A2</div><div class="name">Básico · Plataforma</div><h3>O espanhol do dia a dia</h3><p>Contar experiências no passado, fazer planos e resolver situações cotidianas de viagem e trabalho.</p><div class="facts">30 aulas · 24–36 semanas<b>R$ 1.500</b>3 pacotes de 10</div></article>
+        <article class="level hero-level rv"><div class="code">B1</div><div class="name">Intermediário · Limiar</div><h3>Do portunhol ao espanhol correto</h3><p>Correção direcionada da interferência do português para opinar, justificar e se virar em viagens.</p><div class="facts">40 aulas · 32–48 semanas<b>R$ 2.000</b>4 pacotes de 10</div></article>
+        <article class="level rv"><div class="code">B2</div><div class="name">Intermediário · Independente</div><h3>Fluência para o trabalho</h3><p>Entender textos complexos, conversar com naturalidade e defender ideias com argumentos claros.</p><div class="facts">50 aulas · 40–56 semanas<b>R$ 2.500</b>5 pacotes de 10</div></article>
+        <article class="level rv"><div class="code">C1</div><div class="name">Avançado · Domínio operativo</div><h3>Espanhol de precisão</h3><p>Fluência flexível para fins sociais, acadêmicos e profissionais, com matizes e expressões idiomáticas.</p><div class="facts">60 aulas · 48–68 semanas<b>R$ 3.000</b>6 pacotes de 10</div></article>
+      </div>
+
+      <div class="path-note rv">
+        <div class="big" aria-hidden="true">⏱️</div>
+        <div>
+          <p><strong>Como ler estes tempos:</strong> as semanas consideram 1 aula por semana; com 2 aulas semanais, caem aproximadamente pela metade. São estimativas de plano baseadas nas horas guiadas por nível do MCER/Instituto Cervantes e no formato individual — seu resultado depende de frequência, presença e prática entre aulas. O caminho completo A1 → C1 soma cerca de 200 aulas, sempre pacote a pacote. Já está no C2? Há manutenção avançada em pacotes de 4 aulas.</p>
+          <p class="small">Não sabe onde você entra neste caminho? Faça o teste abaixo antes de escolher qualquer pacote.</p>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ================= PACOTES ================= -->
+  <section id="pacotes">
+    <div class="wrap">
+      <div class="pricing-head">
+        <div>
+          <div class="kicker">Pacotes e preços · sem letra miúda</div>
+          <h2>Escolha seu pacote. O preço por aula cai para <em>R$ 50</em>.</h2>
+          <p class="lead">A aula é sempre a mesma: 60 minutos, individual, online e com material incluído. O que muda é quantas sessões você garante — e quanto economiza por aula.</p>
+        </div>
+        <aside class="no-pay rv">
+          <b>O que você NÃO paga à parte</b>
+          <ul><li>Matrícula</li><li>Livros obrigatórios</li><li>Material didático</li><li>Taxa de manutenção/plataforma</li></ul>
+        </aside>
+      </div>
+
+      <div class="packages">
+        <article class="pack rv">
+          <span class="for">Para provar ou manter o nível</span>
+          <h3>Pacote 4 aulas</h3>
+          <div class="price">R$ 240</div>
+          <div class="per">R$ 60 por aula · 4 × 60 min · 1 a 1 online</div>
+          <ul><li>Material interativo incluído</li><li>Exercícios revisados no WhatsApp</li><li>Validade: 6 semanas</li><li>Pix, Wise ou a combinar</li></ul>
+          <a class="btn btn-secondary btn-block" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20come%C3%A7ar%20com%20o%20pacote%20de%204%20aulas%20(R%24%20240).%20Meu%20objetivo%20%C3%A9%3A%20%20%20.%20%5Borigem%3A%20site-pack4%5D" target="_blank" rel="noopener" data-wa="pack4" data-seccion="pacotes">Começar com 4 aulas</a>
+        </article>
+
+        <article class="pack featured rv">
+          <span class="badge">O mais escolhido · −17% por aula</span>
+          <span class="for">Para fechar um trecho do seu nível</span>
+          <h3>Pacote 10 aulas</h3>
+          <div class="price">R$ 500</div>
+          <div class="per"><strong>R$ 50 por aula</strong> · 10 × 60 min · 1 a 1 online</div>
+          <span class="save">Economize R$ 100 vs. aula avulsa de R$ 60</span>
+          <ul><li>Material interativo incluído</li><li>Exercícios revisados no WhatsApp</li><li>Feedback ao final de cada aula</li><li>Validade: 12 semanas</li><li>Melhor preço por aula</li></ul>
+          <a class="btn btn-primary btn-block" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20garantir%20o%20pacote%20de%2010%20aulas%20(R%24%20500).%20Meu%20objetivo%20%C3%A9%3A%20%20%20.%20Posso%20fazer%20%20%20aula(s)%20por%20semana.%20%5Borigem%3A%20site-pack10%5D" target="_blank" rel="noopener" data-wa="pack10" data-seccion="pacotes">Garantir o pacote de 10 →</a>
+          <p class="cta-note" style="text-align:center">Você confirma disponibilidade e pagamento no WhatsApp, sem compromisso antes disso.</p>
+        </article>
+
+        <article class="pack rv">
+          <span class="for">Para avançar um trecho curto</span>
+          <h3>Pacote 8 aulas</h3>
+          <div class="price">R$ 440</div>
+          <div class="per">R$ 55 por aula · 8 × 60 min · 1 a 1 online</div>
+          <span class="save">Economize R$ 40 (−8% por aula)</span>
+          <ul><li>Material interativo incluído</li><li>Exercícios revisados no WhatsApp</li><li>Validade: 10 semanas</li><li>Pix, Wise ou a combinar</li></ul>
+          <a class="btn btn-secondary btn-block" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20o%20pacote%20de%208%20aulas%20(R%24%20440).%20Meu%20objetivo%20%C3%A9%3A%20%20%20.%20%5Borigem%3A%20site-pack8%5D" target="_blank" rel="noopener" data-wa="pack8" data-seccion="pacotes">Escolher 8 aulas</a>
+        </article>
+      </div>
+
+      <div class="why10 rv">
+        <div>
+          <h3>Por que quase todo mundo fecha o de 10?</h3>
+          <p>São só <strong style="color:#fff">R$ 60 a mais</strong> que o pacote de 8: as duas aulas extras saem por R$ 30 cada, metade do preço avulso. É o formato de quem quer chegar longe sem parar todo mês para renovar.</p>
+        </div>
+        <a class="btn btn-primary" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20garantir%20o%20pacote%20de%2010%20aulas%20(R%24%20500).%20%5Borigem%3A%20site-porque10%5D" target="_blank" rel="noopener" data-wa="pack10" data-seccion="porque10">Quero o de 10 →</a>
+      </div>
+
+      <div class="compare-mini" aria-label="Resumo dos preços">
+        <table>
+          <thead><tr><th>Opção</th><th>Aulas</th><th>Ideal para</th><th>Investimento</th><th>Por aula</th></tr></thead>
+          <tbody>
+            <tr><td>Pacote 4</td><td>4 × 60 min</td><td>Provar as aulas ou manter o nível</td><td>R$ 240</td><td>R$ 60</td></tr>
+            <tr><td>Pacote 8</td><td>8 × 60 min</td><td>Avançar um trecho curto</td><td>R$ 440</td><td>R$ 55</td></tr>
+            <tr><td>Pacote 10 ★</td><td>10 × 60 min</td><td>Fechar um trecho do nível pagando menos</td><td>R$ 500</td><td><strong>R$ 50</strong></td></tr>
+            <tr><td>Um nível (ex.: A1)</td><td>20 × 60 min</td><td>Completar um nível MCER</td><td>desde R$ 1.000</td><td>R$ 50</td></tr>
+            <tr><td>Diagnóstico</td><td>1 × 45 min</td><td>Definir nível e plano exatos</td><td>R$ 50*</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">*100% aproveitado como crédito no primeiro pacote se você fechar em até 7 dias. Pagamento por Pix, Wise ou outra forma combinada; a vaga é confirmada após o pagamento do pacote ou da primeira parte, se dividido em dois pagamentos.</p>
+    </div>
+  </section>
+
   <!-- ================= FAQ ================= -->
-  <section id="faq">
+  <section class="alt" id="faq">
     <div class="wrap">
       <div class="kicker">Perguntas frequentes</div>
       <h2>Tudo claro, <em>antes</em> de você pagar</h2>
@@ -873,7 +910,7 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
       <h2 style="font-size:1.7rem">Seus dados, só para a sua aula</h2>
       <p>Responsável: <strong>Jonathan Mendoza — Programas de Español</strong>. Contato pelo WhatsApp desta página.</p>
       <p>O teste de nível funciona <strong>apenas no seu navegador</strong>: suas respostas não são enviadas nem armazenadas por este site. Elas só chegam ao Jonathan se você clicar voluntariamente em “Enviar meu resultado” pelo WhatsApp. Os dados que você compartilha na conversa (nome, objetivo, disponibilidade e resultado do teste) são usados unicamente para responder ao seu pedido, montar seu plano e prestar as aulas contratadas. Você pode pedir acesso, correção ou exclusão dessas informações a qualquer momento pela mesma conversa.</p>
-      <p class="small">Links externos (WhatsApp, Instagram e YouTube) seguem as políticas de privacidade das respectivas plataformas. Se ferramentas de medição (como Google Analytics ou Meta Pixel) forem ativadas nesta página, este aviso deverá ser atualizado e o consentimento correspondente será solicitado quando aplicável.</p>
+      <p class="small">Links externos (WhatsApp, Instagram, YouTube e TikTok) seguem as políticas de privacidade das respectivas plataformas. Se ferramentas de medição (como Google Analytics ou Meta Pixel) forem ativadas nesta página, este aviso deverá ser atualizado e o consentimento correspondente será solicitado quando aplicável.</p>
     </div>
   </section>
 
@@ -886,14 +923,27 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
       Programas de Español · Licenciado em Educação<br>
       Aulas particulares online 1 a 1 · A1 ao C1 · desde R$ 50/aula
     </div>
-    <nav class="links" aria-label="Links do rodapé">
+        <nav class="links foot-social" aria-label="Links do rodapé">
       <a href="#pacotes">Pacotes</a>
       <a href="#teste">Teste de nível</a>
       <a href="#faq">Perguntas frequentes</a>
       <a href="#privacidade">Privacidade</a>
-      <a href="https://www.instagram.com/idiomaswebespanol/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.youtube.com/@idiomasweb" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20as%20aulas%20de%20espanhol.%20%5Borigem%3A%20site-rodape%5D" target="_blank" rel="noopener" data-wa="consulta" data-seccion="rodape">WhatsApp</a>
+      <a href="https://www.instagram.com/idiomaswebespanol/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7Zm0 2h10c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3Zm11 1.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></svg>
+        Instagram
+      </a>
+      <a href="https://www.youtube.com/@idiomasweb" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .6 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.3.5 9.3.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5v-7l6.3 3.5-6.3 3.5Z"/></svg>
+        YouTube
+      </a>
+      <a href="https://www.tiktok.com/@idiomaswebesp" target="_blank" rel="noopener" aria-label="TikTok">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14 3h2.2c.3 1.7 1.3 3.2 2.8 4.1 1 .6 2.1 1 3.3 1V10.5c-1.8 0-3.6-.5-5.1-1.5l-.1-.1V16a6 6 0 1 1-6-6c.4 0 .8 0 1.2.1V12.4a3.7 3.7 0 0 0-1.2-.2 3.8 3.8 0 1 0 3.8 3.8V3Z"/></svg>
+        TikTok
+      </a>
+      <a href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20as%20aulas%20de%20espanhol.%20%5Borigem%3A%20site-rodape%5D" target="_blank" rel="noopener" data-wa="consulta" data-seccion="rodape" aria-label="WhatsApp">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.4 17.7L2 22l4.4-1.4A11 11 0 0 0 12 22h.1A11 11 0 0 0 20.5 3.5ZM12.1 20a9.2 9.2 0 0 1-4.7-1.3l-.3-.2-2.6.8.9-2.5-.2-.3A9.2 9.2 0 1 1 12 20Zm5-6.9c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.8-.1-.3 0-.4.1-.5l.5-.6.2-.4c.1-.1 0-.3 0-.5l-.9-2c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3Z"/></svg>
+        WhatsApp
+      </a>
     </nav>
   </div>
   <div class="wrap" style="margin-top:24px"><span>© <span id="year">2026</span> Jonathan Mendoza. Feito para brasileiros falarem espanhol sem portunhol.</span></div>
