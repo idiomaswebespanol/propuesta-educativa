@@ -5,6 +5,11 @@
 
 .agenda-main{padding:48px 0 84px;border-bottom:none}
 
+/* contexto vindo do site (?pacote=… · ?servico=…) */
+.agenda-context{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:#EAF2E5;border:1px solid #C9DCC4;color:var(--green-dark);border-radius:14px;padding:12px 16px;font-size:.9rem;font-weight:700}
+.agenda-context[hidden]{display:none}
+.agenda-context a{color:var(--green-dark);font-weight:700;text-decoration:underline}
+
 /* regras rápidas */
 .agenda-rules{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px}
 .rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}

@@ -14,7 +14,7 @@ Landing page en portugués (pt-BR) para captar alumnos brasileños de clases par
 | `fonts.css` + `fonts/` | Fuentes auto-alojadas (Playfair Display, Karla, JetBrains Mono; subset latin, licencia SIL OFL). |
 | `app.js` | JS compartido: `CONFIG`, medición, tracking, menú móvil, scroll, reveal, fallback de imágenes. |
 | `teste.js` | Lógica del test de nivel. |
-| `agenda.html`, `agenda.css`, `agenda.js` | **Agenda del alumno** (prototipo local, solo vista pública; ver sección más abajo). `noindex`; no está enlazada desde el sitio ni en el sitemap. |
+| `agenda.html`, `agenda.css`, `agenda.js` | **Agenda del alumno** (prototipo local, solo vista pública; ver sección más abajo). `noindex` y fuera del sitemap; enlazada desde los botones «Escolher horário» de `index.html`, `teste.html` y la barra móvil. |
 | `agenda-config.js` | Configuración de horarios de la agenda (días, franjas, pausas, duración, fechas bloqueadas, servicios). Es la fuente por defecto del sitio. |
 | `agenda-core.js` | Núcleo compartido entre la agenda del alumno y el panel: carga/validación/exportación de la configuración, cálculo de horarios y disponibilidad, y almacenamiento local de reservas. |
 | `admin.html`, `admin.css`, `admin.js` | **Panel administrativo** (prototipo local, separado de la agenda del alumno). `noindex, nofollow`; no está enlazado desde el sitio ni en el sitemap. |
@@ -54,7 +54,14 @@ const CONFIG = window.CONFIG = {
 
 ## Agenda del alumno (prototipo, fase 1)
 
-`agenda.html` es **solo la vista del alumno**: muestra días y horarios libres y permite enviar una solicitud de reserva. No incluye panel de administración, lista de reservas, botones de limpiar/importar datos ni cancelaciones. Mientras sea prototipo lleva `noindex, nofollow` y no está enlazada desde `index.html`/`teste.html`.
+`agenda.html` es **solo la vista del alumno**: muestra días y horarios libres y permite enviar una solicitud de reserva. No incluye panel de administración, lista de reservas, botones de limpiar/importar datos ni cancelaciones. Mientras sea prototipo lleva `noindex, nofollow` y queda fuera del sitemap, pero ya está enlazada desde el sitio: botones «Escolher horário» del hero, de cada tarjeta de paquete, del bloque «Por que o de 10?», del CTA final, de la barra fija móvil y del menú/rodapé; el botón de diagnóstico de `teste.html` y del teaser de `index.html` también abre la agenda.
+
+**Parámetros de URL que entiende `agenda.html`:**
+
+| Parámetro | Efecto |
+|---|---|
+| `?pacote=4`, `?pacote=8`, `?pacote=10` | Preselecciona el servicio «Aula particular», muestra un aviso con el paquete elegido y añade «Pacote de N aulas» a la observación de la reserva y al mensaje de WhatsApp. |
+| `?servico=diagnostico` | Preselecciona el servicio «Diagnóstico de nível» y muestra un aviso con enlace a los detalles del diagnóstico. |
 
 **Configuración separada en `agenda-config.js`:** define `window.AGENDA_CONFIG_DEFAULT` y es la fuente de horarios del sitio. La página del alumno lee la configuración efectiva con `AgendaCore.loadConfig()` (prioriza la copia guardada por el panel en ese navegador; si no existe, usa el archivo). Los textos de reglas que se ven en pantalla (días, funcionamiento, pausa, horarios del día y cantidad por día) se generan a partir de esta configuración.
 
@@ -75,7 +82,7 @@ Con la configuración actual (lun–vie 07:00–18:00, pausa 12:00–14:00, 60 m
 - Calendario del mes completo (navegable dentro del plazo de 30 días) con el número de plazas libres por día.
 - Panel del día con horarios libres/ocupados y formulario (servicio, nombre, WhatsApp y observación opcional).
 - Validación en el cliente y comprobación de solapamientos antes de registrar la solicitud.
-- Al confirmar: la reserva queda como *pendente* y se genera el enlace de WhatsApp con servicio, fecha, hora y nombre ya escritos.
+- Al confirmar: la reserva queda como *pendente* y se genera el enlace de WhatsApp con servicio, fecha, hora, nombre y, si vino de un paquete, el paquete elegido ya escritos.
 
 **Panel de administración (aparte):** la configuración de horarios y la gestión de reservas (confirmar, cancelar, bloquear fechas) no viven en `agenda.html`, sino en `admin.html` (ver la sección siguiente). `agenda.js` solo expone `AgendaStore.list()` (sin datos personales: solo fecha, hora y estado) y `AgendaStore.create(...)`.
 

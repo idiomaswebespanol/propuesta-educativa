@@ -23,6 +23,12 @@
   const CFG = Core.loadConfig();
   if (!CFG) return;
 
+  /* ---------- 0. Contexto vindo do site (?pacote=4|8|10 · ?servico=diagnostico) ---------- */
+  const query = new URLSearchParams(window.location.search);
+  const pkgNum = parseInt(query.get("pacote"), 10);
+  const PACKAGE = [4, 8, 10].indexOf(pkgNum) !== -1 ? pkgNum : null;
+  const REQUESTED_SERVICE = query.get("servico") || "";
+
   /* ---------- 1. Camada de dados (reservas no navegador) ---------- */
   const state = {
     viewYear: 0,
@@ -242,6 +248,32 @@
     return CFG.services.find(function(s){ return s.id === els.bkService.value; }) || CFG.services[0];
   }
 
+  function renderContext(){
+    const box = $("agendaContext");
+    if (!box) return;
+    const svc = currentService();
+    let text = "";
+    let backHref = "index.html#pacotes";
+    let backLabel = "Voltar aos pacotes";
+    if (PACKAGE !== null && svc && svc.id === "aula") {
+      text = "Pacote escolhido: " + PACKAGE + " aulas. O pacote vai junto na sua solicitação.";
+    } else if (svc && svc.id === "diagnostico") {
+      text = "Serviço escolhido: Diagnóstico de nível (45 min).";
+      backHref = "teste.html#diagnostico";
+      backLabel = "Ver detalhes do diagnóstico";
+    }
+    box.textContent = "";
+    if (!text) { box.hidden = true; return; }
+    const span = document.createElement("span");
+    span.textContent = text;
+    const link = document.createElement("a");
+    link.href = backHref;
+    link.textContent = backLabel;
+    box.appendChild(span);
+    box.appendChild(link);
+    box.hidden = false;
+  }
+
   function updateSlotSummary(){
     if (!state.selectedDate || state.selectedSlot === null) return;
     const svc = currentService();
@@ -321,7 +353,7 @@
     els.calNext.addEventListener("click", function(){ if (!els.calNext.disabled) changeMonth(1); });
     els.calToday.addEventListener("click", function(){ if (!els.calToday.disabled) goToday(); });
 
-    els.bkService.addEventListener("change", updateSlotSummary);
+    els.bkService.addEventListener("change", function(){ updateSlotSummary(); renderContext(); });
     els.bkName.addEventListener("input", hideError);
     els.bkContact.addEventListener("input", hideError);
 
@@ -329,13 +361,18 @@
       e.preventDefault();
       hideError();
       if (state.selectedDate === null || state.selectedSlot === null) { renderDayPanel(); return; }
+      const pkgNote = (PACKAGE !== null && els.bkService.value === "aula")
+        ? "Pacote de " + PACKAGE + " aulas"
+        : "";
+      const userNote = els.bkNote.value.trim();
+      const note = [pkgNote, userNote].filter(Boolean).join(" · ");
       const res = AgendaStore.create({
         date: state.selectedDate,
         startMin: state.selectedSlot,
         serviceId: els.bkService.value,
         name: els.bkName.value,
         contact: els.bkContact.value,
-        note: els.bkNote.value
+        note: note
       });
       if (!res.ok) {
         showError(res.error, res.field);
@@ -430,6 +467,13 @@
       opt.textContent = svc.name + " — " + (svc.detail || svc.durationMin + " min");
       els.bkService.appendChild(opt);
     });
+
+    if (REQUESTED_SERVICE && CFG.services.some(function(s){ return s.id === REQUESTED_SERVICE; })) {
+      els.bkService.value = REQUESTED_SERVICE;
+    } else if (PACKAGE !== null && CFG.services.some(function(s){ return s.id === "aula"; })) {
+      els.bkService.value = "aula";
+    }
+    renderContext();
 
     const bookings = activeBookings();
     const todayInfo = dayInfo(now.key, now, bookings);
