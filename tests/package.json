@@ -3,7 +3,9 @@
   "private": true,
   "description": "Pruebas E2E del sitio y la agenda con Playwright (Chrome instalado).",
   "scripts": {
-    "test": "node agenda.spec.js"
+    "test": "node agenda.spec.js && node club.spec.js",
+    "test:agenda": "node agenda.spec.js",
+    "test:club": "node club.spec.js"
   },
   "devDependencies": {
     "playwright-core": "^1.49.0"

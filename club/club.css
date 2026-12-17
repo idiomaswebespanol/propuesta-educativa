@@ -1,0 +1,78 @@
+/* =========================================================
+   Club de Conversación Pop · estilos específicos
+   Usa los tokens y componentes de ../styles.css
+   ========================================================= */
+
+.club-hero h1 { max-width: 19ch; }
+
+.club-art {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  transform: rotate(1.2deg);
+}
+
+.club-art img { border-radius: 16px; width: 100%; }
+
+.club-meta {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+}
+
+.club-meta div {
+  font-family: var(--mono);
+  font-size: .66rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.club-meta b {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--serif);
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.club-meta b i { font-style: italic; color: var(--terra); }
+
+.topic-emoji { font-size: 1.6rem; line-height: 1; margin-bottom: 12px; }
+
+.card .chips { margin-top: 14px; }
+
+.club-note {
+  margin-top: 28px;
+  max-width: 88ch;
+  border: 1px dashed #C4B48D;
+  background: var(--paper2);
+  border-radius: 14px;
+  padding: 18px 22px;
+  font-size: .94rem;
+  color: var(--soft);
+}
+
+.club-note b { color: var(--green); }
+
+.conditions .mini b { color: var(--green); font-family: var(--mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
+
+.quote-text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+@media (max-width: 880px) {
+  .club-art { transform: none; }
+  .club-meta { gap: 14px 28px; }
+}

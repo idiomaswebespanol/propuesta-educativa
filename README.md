@@ -10,6 +10,7 @@ Landing page en portugués (pt-BR) para captar alumnos brasileños de clases par
 |---|---|
 | `index.html` | Página principal (embudo completo + teaser del test). |
 | `teste.html` | Test de nivel de 10 preguntas + tarjeta de diagnóstico. |
+| `club/index.html`, `club/club.css` | **Club de Conversación Pop**: práctica conversacional guiada en español (temas de series, cine, música y cultura pop) con CTA a WhatsApp. Enlazada desde el menú, el hero y el pie de `index.html`. Incluye `club/hero.webp`, `club/og-cover.jpg` y `club/favicon.svg`. |
 | `styles.css` | Todos los estilos del sitio. |
 | `fonts.css` + `fonts/` | Fuentes auto-alojadas (Playfair Display, Karla, JetBrains Mono; subset latin, licencia SIL OFL). |
 | `app.js` | JS compartido: `CONFIG`, medición, tracking, menú móvil, scroll, reveal, fallback de imágenes. |
