@@ -10,22 +10,26 @@ Landing page en portugués (pt-BR) para captar alumnos brasileños de clases par
 |---|---|
 | `index.html` | Página principal (embudo completo + teaser del test). |
 | `teste.html` | Test de nivel de 10 preguntas + tarjeta de diagnóstico. |
-| `club/index.html`, `club/club.css` | **Club de Conversación Pop**: práctica conversacional guiada en español (temas de series, cine, música y cultura pop) con CTA a WhatsApp. Enlazada desde el menú, el hero y el pie de `index.html`. Incluye `club/hero.webp`, `club/og-cover.jpg` y `club/favicon.svg`. |
-| `styles.css` | Todos los estilos del sitio. |
-| `fonts.css` + `fonts/` | Fuentes auto-alojadas (Playfair Display, Karla, JetBrains Mono; subset latin, licencia SIL OFL). |
-| `app.js` | JS compartido: `CONFIG`, medición, tracking, menú móvil, scroll, reveal, fallback de imágenes. |
-| `teste.js` | Lógica del test de nivel. |
-| `agenda.html`, `agenda.css`, `agenda.js` | **Agenda del alumno** (prototipo local, solo vista pública; ver sección más abajo). `noindex` y fuera del sitemap; enlazada desde los botones «Escolher horário» de `index.html`, `teste.html` y la barra móvil. |
-| `agenda-config.js` | Configuración de horarios de la agenda (días, franjas, pausas, duración, fechas bloqueadas, servicios). Es la fuente por defecto del sitio. |
-| `agenda-core.js` | Núcleo compartido entre la agenda del alumno y el panel: carga/validación/exportación de la configuración, cálculo de horarios y disponibilidad, y almacenamiento local de reservas. |
-| `admin.html`, `admin.css`, `admin.js` | **Panel administrativo** (prototipo local, separado de la agenda del alumno). `noindex, nofollow`; no está enlazado desde el sitio ni en el sitemap. |
-| `site.webmanifest`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Instalación como app / iconos móviles. |
-| `favicon.svg` | Favicon. |
-| `og-cover.jpg` | Imagen para compartir enlaces (1200×630). |
+| `club/index.html` | **Club de Conversación Pop**: práctica conversacional guiada en español (series, cine, música y cultura pop) con CTA a WhatsApp. Enlazada desde el menú, el hero y el pie de `index.html`. |
+| `agenda.html` | **Agenda del alumno** (prototipo local, solo vista pública; ver sección más abajo). `noindex` y fuera del sitemap; enlazada desde los botones «Escolher horário» de `index.html`, `teste.html` y la barra móvil. |
+| `admin/index.html` | **Panel administrativo** (prototipo local, separado de la agenda del alumno). `noindex, nofollow`; no está enlazado desde el sitio ni en el sitemap. `admin.html` en la raíz redirige a `admin/`. |
 | `404.html` | Página de error personalizada de GitHub Pages. |
-| `robots.txt`, `sitemap.xml` | SEO. Nota: en un *project site* (`/propuesta-educativa/`) los buscadores solo leen el `robots.txt` de la raíz del host, no el de esta subcarpeta; el `sitemap.xml` sí se puede enviar desde Search Console con su URL completa. |
+| `css/styles.css` | Todos los estilos del sitio. |
+| `css/fonts.css` + `fonts/` | Fuentes auto-alojadas (Playfair Display, Karla, JetBrains Mono; subset latin, licencia SIL OFL). |
+| `css/agenda.css`, `css/club.css` | Estilos específicos de la agenda del alumno y del club. |
+| `js/app.js` | JS compartido: `CONFIG`, medición, tracking, menú móvil, scroll, reveal, fallback de imágenes. |
+| `js/teste.js` | Lógica del test de nivel. |
+| `js/agenda-config.js` | Configuración de horarios de la agenda (días, franjas, pausas, duración, fechas bloqueadas, servicios). Es la fuente por defecto del sitio. |
+| `js/agenda-core.js` | Núcleo compartido entre la agenda del alumno y el panel: carga/validación/exportación de la configuración, cálculo de horarios y disponibilidad, y almacenamiento local de reservas. |
+| `js/agenda.js` | Lógica de la agenda del alumno (calendario, horarios y solicitud de reserva). |
+| `admin/admin.css`, `admin/admin.js` | Estilos y lógica del panel administrativo. |
+| `assets/` | Imágenes: `favicon.svg`, `favicon-club.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `og-cover.jpg`, `og-cover-club.jpg` y `hero-club.webp`. |
+| `site.webmanifest` | Instalación como app (los iconos viven en `assets/`). |
+| `robots.txt`, `sitemap.xml` | SEO. `admin/` y `tests/` quedan bloqueados en `robots.txt`. Nota: en un *project site* (`/propuesta-educativa/`) los buscadores solo leen el `robots.txt` de la raíz del host, no el de esta subcarpeta; el `sitemap.xml` sí se puede enviar desde Search Console con su URL completa. |
+| `tests/` | Pruebas E2E con Playwright (ver `tests/README.md`). También se publican en GitHub Pages, por eso están bloqueadas en `robots.txt`. |
 | `.nojekyll` | Evita que GitHub Pages procese el sitio con Jekyll. |
-| `foto-jonathan.jpg` | **Pendiente de subir** (foto real del profesor; si falta se muestra el placeholder "JM"). |
+| `.gitignore` | Excluye `tests/node_modules/` y `tests/shots/`. |
+| `assets/foto-jonathan.jpg` | **Pendiente de subir** (foto real del profesor; si falta se muestra el placeholder "JM"). |
 
 ## Publicación en GitHub Pages
 
@@ -39,7 +43,7 @@ Landing page en portugués (pt-BR) para captar alumnos brasileños de clases par
 
 ## Configuración de medición
 
-Editar `CONFIG` al inicio de `app.js`:
+Editar `CONFIG` al inicio de `js/app.js`:
 
 ```js
 const CONFIG = window.CONFIG = {
@@ -91,7 +95,7 @@ Con la configuración actual (lun–vie 07:00–18:00, pausa 12:00–14:00, 60 m
 
 ## Panel de administración (prototipo, fase 1)
 
-`admin.html` es una página **separada** de la agenda del alumno, con `noindex, nofollow`, sin enlaces desde el sitio público y bloqueada en `robots.txt` (`Disallow: /propuesta-educativa/admin.html`). Comparte con `agenda.html` la lógica de `agenda-core.js` y la configuración de `agenda-config.js`.
+`admin/` es una página **separada** de la agenda del alumno, con `noindex, nofollow`, sin enlaces desde el sitio público y bloqueada en `robots.txt` (`Disallow: /propuesta-educativa/admin`). `admin.html` en la raíz solo redirige a `admin/`. Comparte con `agenda.html` la lógica de `agenda-core.js` y la configuración de `agenda-config.js`.
 
 **Sin Supabase (fase 1), todo es local al navegador:**
 
@@ -151,12 +155,12 @@ python -m http.server 8000
 # Sitio:  http://localhost:8000/
 # Test:   http://localhost:8000/teste.html
 # Agenda: http://localhost:8000/agenda.html
-# Panel:  http://localhost:8000/admin.html
+# Panel:  http://localhost:8000/admin/
 ```
 
 ## Tareas pendientes
 
-- [ ] Subir `foto-jonathan.jpg` (foto real; se usa en el hero y en la sección del profesor).
+- [ ] Subir `assets/foto-jonathan.jpg` (foto real; se usa en el hero y en la sección del profesor).
 - [ ] Sustituir los testimonios de ejemplo por reseñas reales.
 - [ ] Activar medición (GA4/Meta) solo con consentimiento LGPD.
 - [ ] Validar la agenda local y, cuando pase a Supabase, enlazarla desde el sitio, quitarle `noindex` y añadirla al `sitemap.xml`.

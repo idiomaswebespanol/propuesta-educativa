@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
-Disallow: /propuesta-educativa/admin.html
+
+# Panel administrativo (ferramenta interna) y pruebas automatizadas
+Disallow: /propuesta-educativa/admin
+Disallow: /propuesta-educativa/tests/
 
 Sitemap: https://idiomaswebespanol.github.io/propuesta-educativa/sitemap.xml

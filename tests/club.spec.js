@@ -75,7 +75,7 @@ function check(name, ok, detail = '') {
 
   check('Club: idioma pt-BR y marca en el título', state.lang === 'pt-BR' && /Club de Conversación Pop/.test(state.title));
   check('Club: h1 presente', state.h1.trim().length > 20, state.h1.trim().slice(0, 60));
-  check('Club: imagen hero.webp cargada (900×600)', state.img && state.img.src === 'hero.webp' && state.img.complete && state.img.w === 900 && state.img.h === 600, JSON.stringify(state.img));
+  check('Club: imagen hero.webp cargada (900×600)', state.img && state.img.src === '../assets/hero-club.webp' && state.img.complete && state.img.w === 900 && state.img.h === 600, JSON.stringify(state.img));
   check('Club: todos los enlaces de WhatsApp usan +55 32 99092-071', state.waCount >= 3 && state.waNums.length === 1 && state.waNums[0] === '553299092071', JSON.stringify(state.waNums));
   check('Club: navegación con enlace actual y arranque correcto', state.navLinks.includes('./') && state.current && state.footerClub);
   check('Club: fuentes autoalojadas del repo (Playfair, Karla, JetBrains)', state.fontsLoaded.some((f) => f.startsWith('Playfair Display')) && state.fontsLoaded.some((f) => f.startsWith('Karla')) && state.fontsLoaded.some((f) => f.startsWith('JetBrains Mono')), state.fontsLoaded.join(', '));
@@ -83,7 +83,7 @@ function check(name, ok, detail = '') {
   const staticInlineStyles = (rawHtml.match(/\sstyle=/g) || []).length;
   const staticInlineScripts = (rawHtml.match(/<script(?![^>]*\bsrc=)[^>]*>/g) || []).filter((s) => !/application\/ld\+json/.test(s)).length;
   check('Club: sin scripts ni estilos inline en el HTML (CSP estricta)', state.inlineScripts === 0 && staticInlineStyles === 0 && staticInlineScripts === 0 && /default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'/.test(state.csp), `staticStyles=${staticInlineStyles} staticScripts=${staticInlineScripts}`);
-  check('Club: canonical y og:image absolutos correctos', state.canonical === 'https://idiomaswebespanol.github.io/propuesta-educativa/club/' && state.ogImage === 'https://idiomaswebespanol.github.io/propuesta-educativa/club/og-cover.jpg', state.canonical);
+  check('Club: canonical y og:image absolutos correctos', state.canonical === 'https://idiomaswebespanol.github.io/propuesta-educativa/club/' && state.ogImage === 'https://idiomaswebespanol.github.io/propuesta-educativa/assets/og-cover-club.jpg', state.canonical);
   check('Club: skip link presente y año en el footer', state.skip && state.year === String(new Date().getFullYear()));
   check('Club: sin overflow horizontal en escritorio', !state.overflow);
   check('Club: sin peticiones externas', external.length === 0, external.join(', '));
