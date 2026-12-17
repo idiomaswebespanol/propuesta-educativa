@@ -14,6 +14,7 @@ Landing page en portugués (pt-BR) para captar alumnos brasileños de clases par
 | `fonts.css` + `fonts/` | Fuentes auto-alojadas (Playfair Display, Karla, JetBrains Mono; subset latin, licencia SIL OFL). |
 | `app.js` | JS compartido: `CONFIG`, medición, tracking, menú móvil, scroll, reveal, fallback de imágenes. |
 | `teste.js` | Lógica del test de nivel. |
+| `agenda.html`, `agenda.css`, `agenda.js` | **Agenda del alumno** (prototipo local, solo vista pública; ver sección más abajo). `noindex`; no está enlazada desde el sitio ni en el sitemap. |
 | `agenda-config.js` | Configuración de horarios de la agenda (días, franjas, pausas, duración, fechas bloqueadas, servicios). Es la fuente por defecto del sitio. |
 | `agenda-core.js` | Núcleo compartido entre la agenda del alumno y el panel: carga/validación/exportación de la configuración, cálculo de horarios y disponibilidad, y almacenamiento local de reservas. |
 | `site.webmanifest`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Instalación como app / iconos móviles. |
@@ -49,6 +50,35 @@ const CONFIG = window.CONFIG = {
 
 - Vacío = desactivado. No se carga ningún script de terceros.
 - Si se activa GA4 o Meta Pixel, actualizar el aviso de privacidad y añadir consentimiento (LGPD) antes de cargar la medición. La CSP ya permite los dominios de Google Analytics/Tag Manager y Meta.
+
+## Agenda del alumno (prototipo, fase 1)
+
+`agenda.html` es **solo la vista del alumno**: muestra días y horarios libres y permite enviar una solicitud de reserva. No incluye panel de administración, lista de reservas, botones de limpiar/importar datos ni cancelaciones. Mientras sea prototipo lleva `noindex, nofollow` y no está enlazada desde `index.html`/`teste.html`.
+
+**Configuración separada en `agenda-config.js`:** define `window.AGENDA_CONFIG_DEFAULT` y es la fuente de horarios del sitio. La página del alumno lee la configuración efectiva con `AgendaCore.loadConfig()` (prioriza la copia guardada por el panel en ese navegador; si no existe, usa el archivo). Los textos de reglas que se ven en pantalla (días, funcionamiento, pausa, horarios del día y cantidad por día) se generan a partir de esta configuración.
+
+| Campo | Descripción |
+|---|---|
+| `windows` | Franjas por día de la semana (`0` domingo … `6` sábado). |
+| `breaks` | Pausas; al terminar la pausa la cuenta de horarios se reinicia. |
+| `durationMin`, `bufferMin` | Duración de la clase e intervalo hasta la siguiente. |
+| `leadTimeHours`, `horizonDays` | Antelación mínima y días hacia adelante que se muestran. |
+| `blockedDates` | Fechas bloqueadas (`"AAAA-MM-DD"`): feriados, vacaciones, etc. |
+| `services` | Servicios del formulario (nombre, duración, detalle). |
+| `timezone` | Zona horaria de cálculo y visualización (`America/Sao_Paulo`). |
+
+Con la configuración actual (lun–vie 07:00–18:00, pausa 12:00–14:00, 60 min + 30 min) resultan **6 horarios por día**: 07:00, 08:30, 10:00, 14:00, 15:30, 17:00. Para abrir sábado y/o domingo, añadir franjas a `6` y `0` en `windows`.
+
+**Qué hace la página del alumno:**
+
+- Calendario del mes completo (navegable dentro del plazo de 30 días) con el número de plazas libres por día.
+- Panel del día con horarios libres/ocupados y formulario (servicio, nombre, WhatsApp y observación opcional).
+- Validación en el cliente y comprobación de solapamientos antes de registrar la solicitud.
+- Al confirmar: la reserva queda como *pendente* y se genera el enlace de WhatsApp con servicio, fecha, hora y nombre ya escritos.
+
+**Panel de administración (aparte):** la configuración de horarios y la gestión de reservas (confirmar, cancelar, bloquear fechas) no viven en `agenda.html`, sino en `admin.html` (ver la sección siguiente). `agenda.js` solo expone `AgendaStore.list()` (sin datos personales: solo fecha, hora y estado) y `AgendaStore.create(...)`.
+
+**Pruebas locales:** abrir `http://localhost:8000/agenda.html`; las reservas de prueba quedan en `localStorage` bajo la clave `jm_agenda_v1`. Para reiniciar las pruebas, borrar esa clave desde las herramientas del navegador (Application → Local Storage). En la vista previa integrada de OpenCode cada carga usa un origen aislado, así que las reservas no sobreviven al recargar ahí.
 
 ## Seguridad
 

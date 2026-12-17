@@ -1,0 +1,119 @@
+/* =========================================================
+   Agenda do aluno · Programas de Español
+   Estilos específicos da página agenda.html
+   ========================================================= */
+
+.agenda-main{padding:48px 0 84px;border-bottom:none}
+
+/* regras rápidas */
+.agenda-rules{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.rule b{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:5px}
+.rule span{font-size:.9rem;color:var(--soft)}
+.agenda-hint{margin-top:14px;font-size:.88rem;color:var(--muted)}
+.agenda-hint strong{color:var(--ink)}
+
+/* layout principal */
+.agenda-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:22px;align-items:start;margin-top:26px}
+
+/* calendário */
+.cal-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.cal-title{font-family:var(--serif);font-size:1.28rem;font-weight:900;line-height:1.1;margin:0}
+.cal-nav{display:flex;gap:6px}
+.cal-btn{width:44px;height:44px;border-radius:11px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);cursor:pointer;font:inherit;font-size:1rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;transition:var(--transition)}
+.cal-btn:hover:not(:disabled){border-color:var(--green);color:var(--green)}
+.cal-btn:disabled{opacity:.35;cursor:not-allowed}
+.cal-today{width:auto;padding:0 13px;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase}
+
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px}
+.cal-weekdays span{font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center}
+
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day-blank{min-height:54px;border-radius:11px}
+.day{position:relative;min-height:54px;border:1.5px solid var(--line);background:var(--paper2);border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 2px;font:inherit;color:var(--ink);cursor:pointer;transition:border-color .15s ease,background .15s ease,color .15s ease}
+.day:hover:not(:disabled){border-color:var(--green);background:#EAF2E5}
+.day-num{font-weight:700;font-size:.95rem;line-height:1}
+.day-meta{font-family:var(--mono);font-size:.58rem;line-height:1;color:var(--muted)}
+.day.is-today{box-shadow:inset 0 0 0 2px var(--terra)}
+.day.is-selected{background:var(--green);border-color:var(--green);color:#fff}
+.day.is-selected .day-meta{color:#D7E8E1}
+.day.is-off{background:transparent;border-color:var(--line-soft);color:var(--muted);cursor:not-allowed;opacity:.6}
+.day.is-full{background:#FBE9E3;border-color:#E1A08E;color:#7B2817;cursor:not-allowed}
+.day.is-full .day-meta{color:#7B2817}
+
+.cal-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:15px;font-size:.75rem;color:var(--muted)}
+.cal-legend span{display:inline-flex;align-items:center;gap:6px}
+.cal-legend span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--paper2);border:1.5px solid var(--line)}
+.cal-legend .lg-free::before{background:#EAF2E5;border-color:#AAC7A7}
+.cal-legend .lg-full::before{background:#FBE9E3;border-color:#E1A08E}
+.cal-legend .lg-off::before{background:transparent;border-color:var(--line-soft)}
+.cal-legend .lg-today::before{background:var(--card);border-color:var(--terra);box-shadow:inset 0 0 0 1px var(--terra)}
+
+/* painel do dia */
+.day-panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.day-panel-head h2{font-size:1.35rem;margin:0}
+.day-panel-head h2:focus{outline:none}
+.day-panel-head h2:focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:6px}
+.day-sub{margin:6px 0 0;font-size:.86rem;color:var(--muted)}
+
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+.slot{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1.5px solid var(--line);background:var(--paper2);border-radius:11px;padding:10px 12px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-height:54px;transition:var(--transition)}
+.slot b{font-family:var(--mono);font-size:.8rem;letter-spacing:.02em;line-height:1.2}
+.slot span{font-size:.73rem;color:var(--muted)}
+.slot:hover:not(:disabled){border-color:var(--green);background:#EAF2E5}
+.slot:disabled{cursor:not-allowed}
+.slot:disabled:not(.is-taken){opacity:.65}
+.slot.is-taken{background:#FBE9E3;border-color:#E1A08E}
+.slot.is-taken b,.slot.is-taken span{color:#7B2817}
+.slot.is-taken b{text-decoration:line-through}
+.slot-empty{margin-top:16px;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;font-size:.9rem;color:var(--muted)}
+
+/* formulário de reserva */
+.booking-box{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.booking-box h3{font-size:1.12rem;margin:0 0 3px}
+.selected-summary{margin:0 0 14px;font-family:var(--mono);font-size:.76rem;letter-spacing:.02em;color:var(--terra-dark)}
+.booking-form .field{margin-bottom:12px}
+.booking-form input,.booking-form textarea{width:100%;border:1.5px solid #CBBd92;background:#fff;border-radius:11px;padding:12px 13px;font:inherit;font-size:.95rem;color:var(--ink);min-height:48px}
+.booking-form textarea{min-height:80px;resize:vertical}
+.form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.form-error{display:none;background:#FBE9E3;border:1px solid #E1A08E;color:#7B2817;border-radius:11px;padding:11px 13px;margin:4px 0 12px;font-size:.88rem}
+.form-error.show{display:block}
+
+/* sucesso */
+.success-box{margin-top:20px;background:#EAF2E5;border:1.5px solid #AAC7A7;border-radius:16px;padding:20px}
+.success-box h3{color:var(--green-dark);font-size:1.15rem;margin:0 0 6px}
+.success-box p{font-size:.92rem;margin:6px 0}
+.success-box:focus{outline:none}
+.success-box:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+/* responsivo */
+@media(max-width:880px){
+  .agenda-grid{grid-template-columns:1fr}
+  .agenda-rules{grid-template-columns:1fr 1fr}
+  .day-panel{position:static}
+}
+@media(max-width:560px){
+  .agenda-main{padding-top:36px}
+  .agenda-rules{grid-template-columns:1fr}
+  .cal-card,.day-panel{padding:16px;border-radius:18px}
+  .cal-head{gap:8px}
+  .cal-title{font-size:1.12rem;flex:1 1 100%;order:-1}
+  .cal-nav{margin-left:auto}
+  .cal-grid,.cal-weekdays{gap:4px}
+  .day,.day-blank{min-height:46px;border-radius:9px}
+  .day-num{font-size:.88rem}
+  .day-meta{font-size:.54rem}
+  .slots{grid-template-columns:1fr}
+  .day-panel-head h2{font-size:1.18rem}
+  .form-actions .btn{width:100%}
+}
+
+/* ---------- acessibilidade e formulário ---------- */
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.booking-form select{width:100%;border:1.5px solid #CBBd92;background:#fff;border-radius:11px;padding:12px 13px;font:inherit;font-size:.95rem;color:var(--ink);min-height:48px}
+.booking-form input:focus-visible,.booking-form select:focus-visible,.booking-form textarea:focus-visible{outline:3px solid var(--terra);outline-offset:2px;border-color:var(--terra)}
+.booking-box h3:focus{outline:none}
+.booking-box h3:focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:6px}
+.success-box .small{margin-top:8px}
+.success-box .form-actions{margin-top:16px}
