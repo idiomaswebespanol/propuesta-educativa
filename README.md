@@ -14,6 +14,8 @@ Landing page en portugués (pt-BR) para captar alumnos brasileños de clases par
 | `fonts.css` + `fonts/` | Fuentes auto-alojadas (Playfair Display, Karla, JetBrains Mono; subset latin, licencia SIL OFL). |
 | `app.js` | JS compartido: `CONFIG`, medición, tracking, menú móvil, scroll, reveal, fallback de imágenes. |
 | `teste.js` | Lógica del test de nivel. |
+| `agenda-config.js` | Configuración de horarios de la agenda (días, franjas, pausas, duración, fechas bloqueadas, servicios). Es la fuente por defecto del sitio. |
+| `agenda-core.js` | Núcleo compartido entre la agenda del alumno y el panel: carga/validación/exportación de la configuración, cálculo de horarios y disponibilidad, y almacenamiento local de reservas. |
 | `site.webmanifest`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Instalación como app / iconos móviles. |
 | `favicon.svg` | Favicon. |
 | `og-cover.jpg` | Imagen para compartir enlaces (1200×630). |
