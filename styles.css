@@ -174,6 +174,29 @@ th{background:var(--green);color:#fff;text-align:left;padding:11px 13px;font-siz
 td{padding:11px 13px;border-top:1px solid var(--line);color:var(--soft);font-size:.92rem}
 td:first-child{font-weight:700;color:var(--ink)}
 
+/* teste */
+.quiz-shell{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--shadow);margin-top:36px}
+.quiz-intro{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:7px;color:var(--ink)}
+.field input,.field select{width:100%;border:1.5px solid #CBBd92;background:#fff;border-radius:11px;padding:12px 13px;font:inherit;font-size:.95rem;color:var(--ink);min-height:48px}
+.question{border:0;border-top:1px solid var(--line-soft);padding:24px 0;min-width:0}
+.question legend{float:left;width:100%;font-weight:700;color:var(--ink);padding:0;margin-bottom:13px;font-size:1rem}
+.question .options{clear:both}
+.question legend .qnum{font-family:var(--mono);color:var(--terra-dark);font-size:.76rem;letter-spacing:.12em;display:block;margin-bottom:5px}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.option{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--paper2);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--soft);min-height:48px}
+.option:hover{border-color:var(--green)}
+.option:has(input:checked){border-color:var(--green);background:#EAF2E5;color:var(--ink);font-weight:700}
+.option input{width:19px;height:19px;accent-color:var(--green);flex:0 0 auto}
+.quiz-error{display:none;background:#FBE9E3;border:1px solid #E1A08E;color:#7B2817;border-radius:12px;padding:13px 15px;margin-top:18px}
+.quiz-result{display:none;background:#EAF2E5;border:1.5px solid #AAC7A7;border-radius:18px;padding:26px;margin-top:24px}
+.quiz-result.show{display:block}
+.quiz-result h3{color:var(--green-dark);font-size:1.6rem}
+.quiz-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.diag-card{margin-top:22px;background:#FFF3D9;border:1.5px solid #E6C77D;border-radius:20px;padding:27px 29px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.diag-card h2{font-size:1.5rem;max-width:none}
+.diag-card p{margin:5px 0}
+
 /* professor/faq/final */
 .teacher-grid{display:grid;grid-template-columns:.84fr 1.16fr;gap:42px;align-items:center;margin-top:32px}
 .teacher-photo2{border-radius:22px;overflow:hidden;aspect-ratio:4/4.3;background:linear-gradient(150deg,var(--terra),#7C331B);display:grid;place-items:center;position:relative;box-shadow:var(--shadow)}
@@ -257,6 +280,19 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
   .rv,.rv.rv-pending{opacity:1;transform:none}
   .teacher-card,.spanish-note{transform:none}
 }
+/* ---------- páginas internas ---------- */
+.page-head{padding:150px 0 50px;border-bottom:1px solid var(--line-soft)}
+.page-head h1{font-size:clamp(2.1rem,4.6vw,3.4rem);max-width:22ch}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.breadcrumb a{color:var(--green);text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb .sep{color:#B6AB90}
+.page-back{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:.9rem;font-weight:700;text-decoration:none}
+.page-back:hover{text-decoration:underline}
+nav.main a[aria-current="page"]{color:var(--green);background:rgba(30,91,79,.07);font-weight:700}
+@media(max-width:880px){
+  .page-head{padding:128px 0 40px}
+}
 
 /* ---------- utilidades (sustituyen estilos inline) ---------- */
 .why10 strong{color:#fff}
@@ -272,6 +308,12 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
 .strip p span{color:var(--soft)}
 .teacher-name{font-size:1.8rem}
 .card-includes{margin-top:28px}
+.quiz-result .small{margin-top:14px}
+.quiz-result .kicker{margin-bottom:8px}
+.diag-card .kicker{color:var(--terra-dark)}
+.quiz-page{padding:56px 0 84px;border-bottom:none}
+.quiz-submit{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
+.video-frame{width:100%;height:260px;border:0;border-radius:16px;margin-top:16px;background:#000}
 .btn,.option,summary,.channel-links a{touch-action:manipulation}
 /* ---------- página 404 ---------- */
 .error-page{min-height:100vh;display:flex;align-items:center;padding:140px 0 60px;border-bottom:none}
