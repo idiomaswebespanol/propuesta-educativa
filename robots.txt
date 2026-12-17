@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /propuesta-educativa/admin.html
 
 Sitemap: https://idiomaswebespanol.github.io/propuesta-educativa/sitemap.xml

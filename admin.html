@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel administrativo — Agenda | Jonathan Mendoza</title>
+  <meta name="description" content="Painel administrativo da agenda de aulas: horários, pausas, serviços, bloqueios e reservas.">
+  <meta name="author" content="Jonathan Mendoza">
+  <meta name="theme-color" content="#1E5B4F">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="admin-body">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="site admin-header">
+  <div class="head-in">
+    <a class="brand" href="admin.html">
+      <span class="logo" aria-hidden="true">es</span>
+      <span><b>Jonathan Mendoza</b><small>Painel administrativo</small></span>
+    </a>
+    <div class="head-actions">
+      <a class="btn btn-secondary btn-small" href="agenda.html">Agenda do aluno</a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo" class="admin-main">
+  <div class="wrap">
+
+    <section class="admin-intro" aria-labelledby="adminTitle">
+      <div class="kicker">Painel administrativo · protótipo local</div>
+      <h1 id="adminTitle">Configure sua <em>agenda</em>.</h1>
+      <p class="lead">Defina dias, horários, pausas, serviços e bloqueios. A página do aluno mostra apenas os horários livres gerados por esta configuração.</p>
+    </section>
+
+    <div class="admin-notice" role="note">
+      <p><strong>Protótipo local, sem servidor.</strong> O que você salva aqui vale neste navegador. Para publicar para todos os alunos, baixe o <code>agenda-config.js</code> e substitua o arquivo do site. As reservas listadas em <em>Reservas</em> são apenas as feitas neste mesmo navegador — com o Supabase tudo ficará centralizado.</p>
+    </div>
+
+    <div class="config-bar" id="configBar">
+      <div class="config-bar-info">
+        <span class="badge is-clean" id="draftBadge">Tudo salvo</span>
+        <span class="admin-source" id="configSource">—</span>
+        <span class="small" id="lastSaved"></span>
+      </div>
+      <div class="config-bar-actions">
+        <button class="btn btn-primary btn-small" type="button" id="btnSave">Salvar e aplicar neste navegador</button>
+        <button class="btn btn-secondary btn-small" type="button" id="btnDownload">Baixar agenda-config.js</button>
+        <button class="btn btn-secondary btn-small" type="button" id="btnReset">Restaurar padrão do arquivo</button>
+      </div>
+    </div>
+    <div class="admin-feedback" id="configFeedback" role="status" aria-live="polite"></div>
+
+    <div class="admin-tabs" role="tablist" aria-label="Seções do painel">
+      <button class="admin-tab" type="button" role="tab" id="tab-schedule" aria-controls="panel-schedule" aria-selected="true" data-tab="schedule">Horários e regras</button>
+      <button class="admin-tab" type="button" role="tab" id="tab-services" aria-controls="panel-services" aria-selected="false" tabindex="-1" data-tab="services">Serviços e bloqueios</button>
+      <button class="admin-tab" type="button" role="tab" id="tab-bookings" aria-controls="panel-bookings" aria-selected="false" tabindex="-1" data-tab="bookings">Reservas <span class="tab-count" id="bookingsBadge" hidden>0</span></button>
+    </div>
+
+    <!-- ============ HORÁRIOS E REGRAS ============ -->
+    <div class="admin-panel" id="panel-schedule" role="tabpanel" aria-labelledby="tab-schedule" tabindex="0">
+      <div class="admin-grid">
+        <section class="admin-card" aria-labelledby="generalTitle">
+          <h2 id="generalTitle">Regras gerais</h2>
+          <p class="small">Valem para todos os dias abertos.</p>
+          <div class="admin-fields">
+            <div class="field">
+              <label for="cfgDuration">Duração da aula (min)</label>
+              <input id="cfgDuration" type="number" min="15" max="240" step="5" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="cfgBuffer">Intervalo entre aulas (min)</label>
+              <input id="cfgBuffer" type="number" min="0" max="240" step="5" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="cfgLead">Antecedência mínima (horas)</label>
+              <input id="cfgLead" type="number" min="0" max="168" step="1" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="cfgHorizon">Mostrar agenda até (dias à frente)</label>
+              <input id="cfgHorizon" type="number" min="1" max="365" step="1" inputmode="numeric">
+            </div>
+          </div>
+          <p class="small admin-tz">Fuso horário: <strong id="tzLabel">America/Sao_Paulo</strong> (horário de Brasília, GMT-3). Fixo nesta versão.</p>
+        </section>
+
+        <section class="admin-card" aria-labelledby="previewTitle">
+          <h2 id="previewTitle">Prévia dos horários</h2>
+          <p class="small">É o que a página do aluno vai mostrar como “Horários do dia”.</p>
+          <div class="admin-errors" id="previewErrors" role="alert" hidden></div>
+          <p class="preview-summary" id="previewSummary"></p>
+          <div class="preview-box" id="previewBox"></div>
+        </section>
+      </div>
+
+      <section class="admin-card" aria-labelledby="daysTitle">
+        <h2 id="daysTitle">Dias e franjas de atendimento</h2>
+        <p class="small">Ative os dias em que você atende e defina uma ou mais franjas. A última aula precisa terminar dentro da franja.</p>
+        <div class="windows-box" id="windowsBox"></div>
+      </section>
+
+      <section class="admin-card" aria-labelledby="breaksTitle">
+        <h2 id="breaksTitle">Pausas</h2>
+        <p class="small">Durante a pausa não há aulas; a contagem de horários recomeça quando ela termina.</p>
+        <div class="breaks-box" id="breaksBox"></div>
+        <button class="btn btn-secondary btn-small btn-add" type="button" id="btnAddBreak">+ Adicionar pausa</button>
+      </section>
+    </div>
+
+    <!-- ============ SERVIÇOS E BLOQUEIOS ============ -->
+    <div class="admin-panel" id="panel-services" role="tabpanel" aria-labelledby="tab-services" tabindex="0" hidden>
+      <section class="admin-card" aria-labelledby="servicesTitle">
+        <h2 id="servicesTitle">Serviços</h2>
+        <p class="small">Aparecem no formulário do aluno. A duração de cada serviço não pode ser maior que a duração padrão da aula.</p>
+        <div class="services-box" id="servicesBox"></div>
+        <button class="btn btn-secondary btn-small btn-add" type="button" id="btnAddService">+ Adicionar serviço</button>
+      </section>
+
+      <section class="admin-card" aria-labelledby="blockedTitle">
+        <h2 id="blockedTitle">Datas bloqueadas</h2>
+        <p class="small">Feriados, viagens ou folgas: nesses dias o calendário do aluno mostra o dia como indisponível.</p>
+        <div class="blocked-form">
+          <div class="field">
+            <label for="blockedDateInput">Nova data bloqueada</label>
+            <input type="date" id="blockedDateInput">
+          </div>
+          <button class="btn btn-secondary btn-small" type="button" id="btnAddBlocked">Bloquear data</button>
+        </div>
+        <p class="field-error" id="blockedError" role="alert"></p>
+        <ul class="blocked-list" id="blockedList"></ul>
+      </section>
+    </div>
+
+    <!-- ============ RESERVAS ============ -->
+    <div class="admin-panel" id="panel-bookings" role="tabpanel" aria-labelledby="tab-bookings" tabindex="0" hidden>
+      <section class="admin-card" aria-labelledby="bookingsTitle">
+        <div class="bookings-head">
+          <div>
+            <h2 id="bookingsTitle">Reservas</h2>
+            <p class="small">Solicitações feitas na página do aluno neste navegador. Confirmar mantém o horário ocupado; cancelar libera o horário.</p>
+          </div>
+          <div class="field bookings-filter">
+            <label for="bkFilter">Mostrar</label>
+            <select id="bkFilter">
+              <option value="active">Ativas (pendentes e confirmadas)</option>
+              <option value="pending">Pendentes</option>
+              <option value="confirmed">Confirmadas</option>
+              <option value="cancelled">Canceladas</option>
+              <option value="all">Todas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bk-stats" aria-label="Resumo das reservas">
+          <div class="bk-stat"><b id="bkCountPending">0</b><span>Pendentes</span></div>
+          <div class="bk-stat"><b id="bkCountConfirmed">0</b><span>Confirmadas</span></div>
+          <div class="bk-stat"><b id="bkCountCancelled">0</b><span>Canceladas</span></div>
+        </div>
+
+        <div class="admin-feedback" id="bookingsFeedback" role="status" aria-live="polite"></div>
+
+        <div class="bookings-list" id="bookingsList"></div>
+        <p class="slot-empty" id="bookingsEmpty" hidden>Nenhuma reserva registrada neste navegador.</p>
+
+        <div class="bookings-tools">
+          <button class="btn btn-secondary btn-small" type="button" id="btnExportBookings">Baixar backup das reservas (JSON)</button>
+          <button class="btn btn-danger btn-small" type="button" id="btnClearBookings">Apagar todas as reservas</button>
+        </div>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+<footer class="admin-footer">
+  <div class="wrap">Painel administrativo local · Jonathan Mendoza · <a href="agenda.html">Abrir agenda do aluno</a></div>
+</footer>
+
+<script src="agenda-config.js" defer></script>
+<script src="agenda-core.js" defer></script>
+<script src="admin.js" defer></script>
+</body>
+</html>

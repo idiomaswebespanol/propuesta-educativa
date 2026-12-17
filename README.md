@@ -17,6 +17,7 @@ Landing page en portugués (pt-BR) para captar alumnos brasileños de clases par
 | `agenda.html`, `agenda.css`, `agenda.js` | **Agenda del alumno** (prototipo local, solo vista pública; ver sección más abajo). `noindex`; no está enlazada desde el sitio ni en el sitemap. |
 | `agenda-config.js` | Configuración de horarios de la agenda (días, franjas, pausas, duración, fechas bloqueadas, servicios). Es la fuente por defecto del sitio. |
 | `agenda-core.js` | Núcleo compartido entre la agenda del alumno y el panel: carga/validación/exportación de la configuración, cálculo de horarios y disponibilidad, y almacenamiento local de reservas. |
+| `admin.html`, `admin.css`, `admin.js` | **Panel administrativo** (prototipo local, separado de la agenda del alumno). `noindex, nofollow`; no está enlazado desde el sitio ni en el sitemap. |
 | `site.webmanifest`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Instalación como app / iconos móviles. |
 | `favicon.svg` | Favicon. |
 | `og-cover.jpg` | Imagen para compartir enlaces (1200×630). |
@@ -80,9 +81,41 @@ Con la configuración actual (lun–vie 07:00–18:00, pausa 12:00–14:00, 60 m
 
 **Pruebas locales:** abrir `http://localhost:8000/agenda.html`; las reservas de prueba quedan en `localStorage` bajo la clave `jm_agenda_v1`. Para reiniciar las pruebas, borrar esa clave desde las herramientas del navegador (Application → Local Storage). En la vista previa integrada de OpenCode cada carga usa un origen aislado, así que las reservas no sobreviven al recargar ahí.
 
+## Panel de administración (prototipo, fase 1)
+
+`admin.html` es una página **separada** de la agenda del alumno, con `noindex, nofollow`, sin enlaces desde el sitio público y bloqueada en `robots.txt` (`Disallow: /propuesta-educativa/admin.html`). Comparte con `agenda.html` la lógica de `agenda-core.js` y la configuración de `agenda-config.js`.
+
+**Sin Supabase (fase 1), todo es local al navegador:**
+
+| Qué | Dónde se guarda | Cómo llega a los alumnos |
+|---|---|---|
+| Configuración editada en el panel | `localStorage`, clave `jm_agenda_config_v1` | Solo en ese navegador. Para publicarla: **Baixar agenda-config.js** y sustituir el archivo del sitio. |
+| Reservas | `localStorage`, clave `jm_agenda_v1` | Solo se ven las reservas hechas en ese mismo navegador. En otro dispositivo el panel aparece vacío. |
+
+**Secciones del panel:**
+
+- **Horários e regras:** duración de la clase, intervalo entre clases, antelación mínima, días hacia adelante, días abiertos con una o varias franjas horarias, pausas y **prévia dos horários** generados (con validación en vivo: avisa si una franja no produce ningún horario o si la configuración no es válida).
+- **Serviços e bloqueios:** alta/baja/edición de servicios (identificador, nombre, duración, detalle) y fechas bloqueadas (`AAAA-MM-DD`, feriados/vacaciones). La duración de un servicio no puede superar la duración estándar de la clase; al cambiar esta última, los servicios y detalles que usaban la duración anterior se actualizan.
+- **Reservas:** lista con filtro (activas, pendientes, confirmadas, canceladas, todas), contadores, acciones para **confirmar**, **cancelar** (libera el horario en la agenda del alumno), **volver a pendiente/reabrir**, **excluir**, descargar un **backup JSON** y apagar todas las reservas. Las reservas conservan `serviceName` y `endMin` aunque el servicio se elimine después de la configuración.
+
+**Barra de configuración:** *Salvar e aplicar neste navegador* (guarda en `localStorage` y la agenda del alumno de ese navegador ya usa las reglas nuevas), *Baixar agenda-config.js* (genera el archivo listo para sustituir el del sitio; incluye `AGENDA_CONFIG_DEFAULT` y el alias `AGENDA_CONFIG`) y *Restaurar padrão do arquivo* (borra el override local y vuelve a leer `agenda-config.js`).
+
+**Flujo para publicar sin Supabase:** editar en `admin.html` → guardar → *Baixar agenda-config.js* → reemplazar `agenda-config.js` en el repositorio y subirlo. A partir de ahí todos los alumnos reciben la nueva configuración; las reservas siguen siendo locales hasta la fase 2.
+
+**Seguridad mientras sea local:** no hay login real; la única "protección" es que la página no está enlazada ni indexada. Cualquiera que conozca la URL puede abrir el panel, pero solo modifica la copia local de **su** navegador (no afecta al sitio ni a otros alumnos). No poner datos sensibles en el panel hasta que exista Supabase Auth. Los enlaces de descarga usan `Blob` + `URL.createObjectURL`, compatibles con la CSP actual.
+
+**Paso a Supabase (fase 2):**
+
+- Sustituir en `agenda-core.js` las funciones de configuración y reservas (`loadConfigState`, `saveConfig`, `resetConfig`, `readBookings`, `createBooking`, `setBookingStatus`, `deleteBooking`, `clearBookings`) por llamadas a Supabase manteniendo la misma interfaz; `agenda.js`, `admin.js` y `admin.html` casi no cambian.
+- Leer la configuración desde Supabase en lugar de `localStorage`/`agenda-config.js`.
+- Proteger `admin.html` con Supabase Auth (solo Jonathan) y RLS: los alumnos solo pueden leer configuración/horarios ocupados (sin datos personales) y crear reservas; confirmar/cancelar/borrar solo el admin.
+- Tablas sugeridas: `services`, `availability_windows` (o `settings` con las franjas), `blocked_dates`, `bookings` (`starts_at`/`ends_at` en `timestamptz`, estados `pending`/`confirmed`/`cancelled`). La validación y la exclusión de solapamientos deben vivir también en el servidor (restricción en Postgres), no solo en el cliente.
+- Cuando la agenda sea pública y estable, enlazarla desde el sitio, quitarle `noindex` a `agenda.html` y añadirla al `sitemap.xml` (dejar `admin.html` siempre fuera).
+
 ## Seguridad
 
-- **CSP** (`Content-Security-Policy` en `<head>` de cada página): solo `'self'` para scripts, estilos y fuentes; dominios de analítica permitidos únicamente para medición; `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`.
+- **CSP** (`Content-Security-Policy` en `<head>` de cada página): solo `'self'` para scripts, estilos y fuentes; dominios de analítica permitidos únicamente para medición; `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`. En `agenda.html` y `admin.html` la CSP es aún más restrictiva (`connect-src 'self'`, `frame-src 'none'`).
+- `admin.html` y `agenda.html` llevan `noindex, nofollow`, no están enlazadas desde `index.html`/`teste.html` ni en `sitemap.xml`; `admin.html` además está en `Disallow` de `robots.txt`. Todo el texto que escribe el usuario (servicios, notas, nombres) se inserta con `textContent`, nunca `innerHTML`.
 - Sin JavaScript ni estilos inline en el HTML (no hay `onerror`, `onclick` ni `style="..."`).
 - Fuentes auto-alojadas: sin peticiones a Google Fonts.
 - Enlaces externos con `target="_blank"` llevan `rel="noopener noreferrer"`.
@@ -107,7 +140,10 @@ Abrir `index.html` directamente en el navegador funciona; para probar el manifes
 
 ```powershell
 python -m http.server 8000
-# http://localhost:8000/
+# Sitio:  http://localhost:8000/
+# Test:   http://localhost:8000/teste.html
+# Agenda: http://localhost:8000/agenda.html
+# Panel:  http://localhost:8000/admin.html
 ```
 
 ## Tareas pendientes
@@ -115,3 +151,5 @@ python -m http.server 8000
 - [ ] Subir `foto-jonathan.jpg` (foto real; se usa en el hero y en la sección del profesor).
 - [ ] Sustituir los testimonios de ejemplo por reseñas reales.
 - [ ] Activar medición (GA4/Meta) solo con consentimiento LGPD.
+- [ ] Validar la agenda local y, cuando pase a Supabase, enlazarla desde el sitio, quitarle `noindex` y añadirla al `sitemap.xml`.
+- [ ] Fase 2 (Supabase): conectar `agenda-core.js` a Supabase, proteger `admin.html` con Supabase Auth + RLS y centralizar reservas/configuración.
