@@ -1,0 +1,11 @@
+{
+  "name": "propuesta-educativa-tests",
+  "private": true,
+  "description": "Pruebas E2E del sitio y la agenda con Playwright (Chrome instalado).",
+  "scripts": {
+    "test": "node agenda.spec.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}
