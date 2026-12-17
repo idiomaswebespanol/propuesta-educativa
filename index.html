@@ -1,23 +1,30 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.facebook.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net; frame-src https://www.youtube-nocookie.com; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light">
 
   <!-- ============================================================
-       PUBLICACIÓN: reemplazar ewainstein.cl por tu dominio real
-       (buscar/reemplazar en todo el archivo), subir tu foto como
-       foto-jonathan.jpg junto a este index.html y, si quieres
-       medición, cargar GA4/GTM/Meta Pixel en CONFIG (abajo).
+       PUBLICACIÓN (GitHub Pages):
+       https://idiomaswebespanol.github.io/propuesta-educativa/
+       Archivos: index.html, teste.html, 404.html, styles.css,
+       fonts.css, app.js, teste.js, site.webmanifest, fonts/,
+       favicon.svg, icon-192.png, icon-512.png, apple-touch-icon.png,
+       og-cover.jpg y foto-jonathan.jpg.
+       Para medición, cargar GA4/GTM/Meta Pixel en CONFIG (app.js).
   ============================================================= -->
   <title>Aulas Particulares de Espanhol Online para Brasileiros | Jonathan Mendoza</title>
   <meta name="description" content="Fale espanhol sem portunhol: aulas particulares online 1 a 1 com Jonathan Mendoza, plano fechado do A1 ao C1 e pacotes a partir de R$ 50/aula. Sem matrícula, sem livro caro. Faça o teste de nível grátis.">
   <meta name="author" content="Jonathan Mendoza">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#1E5B4F">
-  <link rel="canonical" href="https://www.ewainstein.cl/">
+  <link rel="canonical" href="https://idiomaswebespanol.github.io/propuesta-educativa/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="og-cover.jpg">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
@@ -25,18 +32,16 @@
   <meta property="og:url" content="https://idiomaswebespanol.github.io/propuesta-educativa/">
   <meta property="og:title" content="Espanhol sem portunhol — aulas particulares online">
   <meta property="og:description" content="Plano A1 ao C1 com tempo e preço por nível. Pacote de 10 aulas particulares: R$ 500 (R$ 50/aula). Sem matrícula, material incluído.">
-  <meta property="og:image" content="https://www.ewainstein.cl/og-cover.jpg">
+  <meta property="og:image" content="https://idiomaswebespanol.github.io/propuesta-educativa/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Aulas particulares de espanhol online para brasileiros com Jonathan Mendoza">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Espanhol sem portunhol — aulas particulares online">
   <meta name="twitter:description" content="Aulas 1 a 1 de 60 min, plano A1 ao C1 e pacotes a partir de R$ 50/aula.">
-  <meta name="twitter:image" content="https://www.ewainstein.cl/og-cover.jpg">
+  <meta name="twitter:image" content="https://idiomaswebespanol.github.io/propuesta-educativa/og-cover.jpg">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Karla:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts.css">
 
   <script type="application/ld+json">
   {
@@ -77,296 +82,14 @@
       { "@type": "Question", "name": "Em quanto tempo chego ao meu objetivo?", "acceptedAnswer": { "@type": "Answer", "text": "Depende do seu nível atual, da frequência e da prática entre aulas. Como referência do plano: A1 ≈ 20 aulas, A2 ≈ 30, B1 ≈ 40, B2 ≈ 50 e C1 ≈ 60. Com 2 aulas por semana, o tempo em semanas cai aproximadamente pela metade em relação a 1 aula semanal. O diagnóstico define o plano exato para você." } },
       { "@type": "Question", "name": "E se eu não souber meu nível?", "acceptedAnswer": { "@type": "Answer", "text": "Faça o teste gratuito desta página para ter uma primeira estimativa escrita. Para um nível preciso, incluindo a fala, agende o Diagnóstico de 45 minutos: você sai com seus pontos fortes, seus bloqueios e um plano de estudos. Se fechar um pacote em até 7 dias, os R$ 50 são 100% aproveitados como crédito." } },
       { "@type": "Question", "name": "Posso remarcar uma aula?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Remarcações sem custo devem ser avisadas com pelo menos 24 horas de antecedência. Cada pacote tem validade contada da primeira aula: 4 aulas em 6 semanas, 8 em 10 semanas e 10 em 12 semanas." } },
-      { "@type": "Question", "name": "Como faço o pagamento?", "acceptedAnswer": { "@type": "Answer", "text": "Por Pix, Wise ou outra forma combinada pelo WhatsApp. A vaga na agenda é confirmada após o pagamento do pacote ou da primeira parte, se ele for dividido em dois pagamentos." } }
+      { "@type": "Question", "name": "Como faço o pagamento?", "acceptedAnswer": { "@type": "Answer", "text": "Por Pix, Wise ou outra forma combinada pelo WhatsApp. A vaga na agenda é confirmada após o pagamento do pacote ou da primeira parte, se ele for dividido em dois pagamentos." } },
+      { "@type": "Question", "name": "As aulas servem se meu foco é trabalho ou uma viagem com data?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. O caminho por nível é a espinha dorsal, mas os temas, o vocabulário e as simulações são personalizados pela sua meta: reuniões, entrevistas, viagens ou sair do portunhol. Conte seu prazo na primeira mensagem para o plano já nascer com ele." } },
+      { "@type": "Question", "name": "Preciso firmar um curso longo?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Você avança pacote a pacote. Ao fim de cada pacote, decide com o feedback na mão se segue para o próximo trecho do nível — sem mensalidade eterna." } }
     ]
   }
   </script>
 
-<style>
-/* ============================================================
-   PROGRAMAS DE ESPAÑOL · Jonathan Mendoza
-   Paleta de marca conservada de la versión original.
-   ============================================================ */
-:root{
-  --paper:#F5EFE1; --paper2:#FBF7EE; --card:#FFFDF8; --ink:#1B1917; --soft:#4A453D; --muted:#6B6558;
-  --line:#DFD6C2; --line-soft:#EBE3D3; --green:#1E5B4F; --green-dark:#164439; --terra:#C4552C; --terra-dark:#A94424;
-  --serif:'Playfair Display',Georgia,serif; --sans:'Karla',system-ui,-apple-system,"Segoe UI",sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
-  --r:16px; --transition:all .28s cubic-bezier(.16,1,.3,1);
-  --shadow:0 10px 34px rgba(27,25,23,.08);
-}
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
-::selection{background:var(--green);color:#fff}
-img{max-width:100%}
-a{color:var(--green)}
-:focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:16px;top:-60px;z-index:999;background:var(--green-dark);color:#fff;padding:10px 16px;border-radius:0 0 12px 12px;text-decoration:none;font-weight:700}
-.skip:focus{top:0;color:#fff}
-#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--terra);z-index:400}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-section{padding:84px 0;border-bottom:1px solid var(--line-soft)}
-section.alt{background:var(--paper2)}
-.kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:14px;margin-bottom:18px;font-weight:500}
-.kicker::after{content:"";width:52px;height:1px;background:var(--line)}
-h1,h2,h3{font-family:var(--serif);line-height:1.16;color:var(--ink)}
-h1{font-size:clamp(2.35rem,5.4vw,4.2rem);font-weight:900;letter-spacing:-.015em;max-width:15ch}
-h1 em,h2 em{font-style:italic;color:var(--green);font-weight:700}
-h2{font-size:clamp(1.85rem,3.8vw,2.85rem);font-weight:900;max-width:24ch}
-h3{font-size:1.3rem;font-weight:700}
-.lead{margin-top:18px;font-size:1.06rem;color:var(--soft);max-width:65ch}
-p{margin:10px 0;color:var(--soft)}
-strong{color:var(--ink)}
-.small{font-size:.88rem;color:var(--muted)}
-.es{font-style:italic}
-
-/* ---------- botones ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;border-radius:999px;padding:15px 27px;font-family:var(--mono);font-size:.73rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:var(--transition);border:1px solid transparent;cursor:pointer;text-align:center;min-height:48px}
-.btn-primary{background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(30,91,79,.25)}
-.btn-primary:hover{background:var(--green-dark);color:#fff;transform:translateY(-1px)}
-.btn-terra{background:var(--terra);color:#fff;box-shadow:0 8px 20px rgba(196,85,44,.22)}
-.btn-terra:hover{background:var(--terra-dark);color:#fff}
-.btn-secondary{background:transparent;color:var(--ink);border-color:#Bdb096}
-.btn-secondary:hover{border-color:var(--green);color:var(--green);background:rgba(30,91,79,.05)}
-.btn-whats{background:#1F7A4D;color:#fff}
-.btn-whats:hover{background:#17633E;color:#fff}
-.btn-block{width:100%}
-.cta-note{font-size:.82rem;color:var(--muted);margin-top:10px}
-
-/* ---------- header ---------- */
-header.site{position:fixed;top:12px;left:16px;right:16px;z-index:300;background:rgba(245,239,225,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px rgba(27,25,23,.07)}
-.head-in{max-width:1160px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;min-height:44px}
-.logo{width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:var(--terra);display:grid;place-items:center;color:#fff;font-family:var(--serif);font-style:italic;font-weight:700;font-size:1rem;box-shadow:0 4px 12px rgba(196,85,44,.25)}
-.brand b{font-family:var(--serif);font-size:1rem;line-height:1.05;display:block}
-.brand small{font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
-nav.main{display:flex;align-items:center;gap:2px}
-nav.main a{font-size:.86rem;color:var(--soft);text-decoration:none;padding:10px 10px;border-radius:9px;white-space:nowrap}
-nav.main a:hover,nav.main a.on{color:var(--green);background:rgba(30,91,79,.07);font-weight:700}
-.head-actions{display:flex;align-items:center;gap:8px}
-.burger{display:none;background:#fff8;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:1.05rem;cursor:pointer;color:var(--ink);min-width:44px;min-height:44px}
-.btn-nav{background:var(--green);color:#fff;padding:11px 18px;min-height:44px}
-.btn-nav:hover{background:var(--green-dark);color:#fff}
-
-/* ---------- hero ---------- */
-.hero{padding:164px 0 76px;border-bottom:1px solid var(--line-soft)}
-.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:54px;align-items:center}
-.eyebrow-es{display:inline-block;margin-top:20px;font-family:var(--serif);font-style:italic;font-size:1.08rem;color:var(--terra-dark)}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px;align-items:center}
-.micro-trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:.86rem;color:var(--soft)}
-.micro-trust span::before{content:"✓ ";color:var(--green);font-weight:900}
-.teacher-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:var(--shadow);transform:rotate(1.2deg)}
-.photo-frame{position:relative;border-radius:17px;overflow:hidden;aspect-ratio:4/4.55;background:linear-gradient(150deg,var(--green),var(--green-dark));display:grid;place-items:center}
-.photo-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.photo-fallback{text-align:center;color:#F5EFE1;padding:28px}
-.photo-fallback .mono-big{font-family:var(--serif);font-size:5.2rem;font-style:italic;font-weight:900;line-height:1;color:#F3C7A5}
-.photo-fallback p{color:#EDE6D6;font-size:.92rem;margin-top:12px}
-.teacher-caption{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding:16px 4px 4px}
-.teacher-caption b{font-family:var(--serif);font-size:1.18rem;display:block;line-height:1.15}
-.teacher-caption span{font-size:.84rem;color:var(--muted)}
-.badge-level{flex:0 0 auto;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;background:#EAF2E5;color:var(--green-dark);border:1px solid #C9DCC4;padding:7px 10px;border-radius:999px}
-.spanish-note{margin-top:14px;background:#FFF3D9;border:1px solid #E6C77D;border-radius:14px;padding:13px 15px;color:#5C4210;font-size:.92rem;transform:rotate(-.6deg)}
-.spanish-note b{font-family:var(--serif);font-style:italic}
-.channel-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
-.channel-links a{font-size:.84rem;font-weight:700;text-decoration:none;border:1px solid var(--line);background:#fff9;border-radius:999px;padding:9px 13px;color:var(--ink)}
-.channel-links a:hover{border-color:var(--green);color:var(--green)}
-.channel-links a,.foot-social a{display:inline-flex;align-items:center;gap:8px}
-.icon{width:18px;height:18px;flex:0 0 18px;display:inline-block;vertical-align:-3px}
-.icon-lg{width:20px;height:20px;flex:0 0 20px}
-
-/* barra de confiança */
-.trustbar{border-bottom:1px solid var(--line-soft);background:var(--green-dark);color:#F5EFE1}
-.trustbar .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-top:24px;padding-bottom:24px}
-.trustbar .item b{font-family:var(--serif);font-size:1.28rem;display:block;color:#fff;line-height:1.15}
-.trustbar .item span{font-size:.83rem;color:#DCD2BB}
-
-/* grids/cards */
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:36px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:0 3px 12px rgba(27,25,23,.025)}
-.card .icon{font-size:1.6rem;line-height:1;margin-bottom:13px}
-.card h3{margin-bottom:8px}
-.card p,.card li{font-size:.95rem}
-.card ul{margin:10px 0 0 20px;color:var(--soft)}
-.card li{margin:6px 0}
-.problem-card{border-top:5px solid var(--terra)}
-.example{background:var(--paper2);border:1px dashed #CBBd92;border-radius:12px;padding:12px 14px;margin-top:14px;font-size:.9rem;color:var(--soft)}
-.example .wrong{color:var(--terra-dark);text-decoration:line-through;text-decoration-thickness:1px}
-.example .right{color:var(--green-dark);font-weight:700}
-
-/* método / material */
-.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;margin-top:36px}
-.flash{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
-.flash .tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terra-dark)}
-.flash h4{font-family:var(--serif);font-size:1.25rem;margin:7px 0 12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{border:1px solid var(--line);background:var(--paper2);border-radius:999px;padding:7px 11px;font-size:.84rem;color:var(--soft)}
-.formula{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--green-dark);background:#EAF2E5;border-radius:12px;padding:11px 14px;margin-top:13px;text-align:center}
-.focus-list{display:grid;gap:14px}
-.focus-item{display:grid;grid-template-columns:52px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-.focus-num{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-family:var(--serif);font-weight:900;font-size:1.1rem}
-.includes{columns:2;column-gap:34px;margin:18px 0 0 20px;color:var(--soft)}
-.includes li{margin:8px 0;break-inside:avoid}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;counter-reset:step}
-.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px 24px}
-.step::before{counter-increment:step;content:"0" counter(step);font-family:var(--mono);font-size:.75rem;color:var(--terra-dark);letter-spacing:.15em;display:block;margin-bottom:12px}
-
-/* níveis */
-.level-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-top:38px}
-.level{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 17px;display:flex;flex-direction:column}
-.level .code{font-family:var(--serif);font-size:2rem;font-weight:900;color:var(--green);line-height:1}
-.level .name{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:7px 0 12px}
-.level h3{font-size:1.03rem;line-height:1.25;margin-bottom:8px}
-.level p{font-size:.86rem;line-height:1.55}
-.level .facts{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);font-size:.82rem;color:var(--muted)}
-.level .facts b{display:block;color:var(--ink);font-size:1rem}
-.level.hero-level{border:2px solid var(--green);background:#F2F7EE}
-.path-note{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 23px;display:flex;gap:16px;align-items:flex-start}
-.path-note .big{font-size:1.7rem;line-height:1}
-
-/* depoimentos */
-.testimonial{display:flex;flex-direction:column}
-.testimonial blockquote{font-family:var(--serif);font-size:1.13rem;line-height:1.5;color:var(--ink);font-style:italic}
-.testimonial blockquote::before{content:"“";color:var(--terra);font-size:2.2rem;line-height:0;vertical-align:-.35em;margin-right:2px}
-.person{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:20px}
-.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-family:var(--serif);font-weight:700}
-.person b{display:block;line-height:1.15}
-.person span{font-size:.83rem;color:var(--muted)}
-
-/* pacotes */
-.pricing-head{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:end}
-.no-pay{background:#EAF2E5;border:1px solid #C9DCC4;border-radius:var(--r);padding:19px 21px}
-.no-pay b{color:var(--green-dark)}
-.no-pay ul{margin:8px 0 0 19px;color:var(--soft);font-size:.92rem}
-.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:19px;margin-top:42px;align-items:stretch}
-.pack{background:var(--card);border:1px solid var(--line);border-radius:21px;padding:29px 25px;display:flex;flex-direction:column;position:relative}
-.pack.featured{border:2.5px solid var(--green);box-shadow:0 18px 42px rgba(30,91,79,.16);transform:translateY(-10px);background:#FFFDF8}
-.pack .badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--terra);color:#fff;font-family:var(--mono);font-size:.65rem;letter-spacing:.11em;text-transform:uppercase;padding:8px 14px;border-radius:999px;white-space:nowrap}
-.pack .for{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.pack h3{font-size:1.45rem;margin:9px 0 4px}
-.price{font-family:var(--serif);font-size:2.55rem;font-weight:900;line-height:1;margin:16px 0 3px;color:var(--ink)}
-.per{color:var(--muted);font-size:.9rem}
-.save{display:inline-block;background:#EAF2E5;color:var(--green-dark);font-size:.8rem;font-weight:700;border-radius:999px;padding:5px 10px;margin:10px 0 2px}
-.pack ul{list-style:none;margin:20px 0 24px;display:grid;gap:9px;color:var(--soft);font-size:.94rem}
-.pack li::before{content:"✓";color:var(--green);font-weight:900;margin-right:9px}
-.pack .btn{margin-top:auto}
-.why10{margin-top:24px;background:var(--green-dark);color:#EDE6D6;border-radius:20px;padding:27px 30px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
-.why10 h3{color:#fff;font-size:1.55rem}
-.why10 p{color:#E0D7C3;margin:6px 0 0}
-.why10 .btn-primary{background:#fff;color:var(--green-dark)}
-.why10 .btn-primary:hover{background:var(--paper);color:var(--green-dark)}
-.compare-mini{margin-top:22px;overflow-x:auto}
-table{width:100%;min-width:680px;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
-th{background:var(--green);color:#fff;text-align:left;padding:11px 13px;font-size:.83rem}
-td{padding:11px 13px;border-top:1px solid var(--line);color:var(--soft);font-size:.92rem}
-td:first-child{font-weight:700;color:var(--ink)}
-
-/* teste */
-.quiz-shell{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--shadow);margin-top:36px}
-.quiz-intro{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}
-.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:7px;color:var(--ink)}
-.field input,.field select{width:100%;border:1.5px solid #CBBd92;background:#fff;border-radius:11px;padding:12px 13px;font:inherit;font-size:.95rem;color:var(--ink);min-height:48px}
-.question{border:0;border-top:1px solid var(--line-soft);padding:24px 0;min-width:0}
-.question legend{float:left;width:100%;font-weight:700;color:var(--ink);padding:0;margin-bottom:13px;font-size:1rem}
-.question .options{clear:both}
-.question legend .qnum{font-family:var(--mono);color:var(--terra-dark);font-size:.76rem;letter-spacing:.12em;display:block;margin-bottom:5px}
-.options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.option{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--paper2);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--soft);min-height:48px}
-.option:hover{border-color:var(--green)}
-.option:has(input:checked){border-color:var(--green);background:#EAF2E5;color:var(--ink);font-weight:700}
-.option input{width:19px;height:19px;accent-color:var(--green);flex:0 0 auto}
-.quiz-error{display:none;background:#FBE9E3;border:1px solid #E1A08E;color:#7B2817;border-radius:12px;padding:13px 15px;margin-top:18px}
-.quiz-result{display:none;background:#EAF2E5;border:1.5px solid #AAC7A7;border-radius:18px;padding:26px;margin-top:24px}
-.quiz-result.show{display:block}
-.quiz-result h3{color:var(--green-dark);font-size:1.6rem}
-.quiz-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.diag-card{margin-top:22px;background:#FFF3D9;border:1.5px solid #E6C77D;border-radius:20px;padding:27px 29px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
-.diag-card h3{font-size:1.5rem}
-.diag-card p{margin:5px 0}
-
-/* professor/faq/final */
-.teacher-grid{display:grid;grid-template-columns:.84fr 1.16fr;gap:42px;align-items:center;margin-top:32px}
-.teacher-photo2{border-radius:22px;overflow:hidden;aspect-ratio:4/4.3;background:linear-gradient(150deg,var(--terra),#7C331B);display:grid;place-items:center;position:relative;box-shadow:var(--shadow)}
-.teacher-photo2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.teacher-photo2 .photo-fallback .mono-big{color:#fff}
-.faq-list{margin-top:34px;display:grid;gap:12px}
-details{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:0 22px}
-summary{cursor:pointer;font-weight:700;color:var(--ink);padding:19px 28px 19px 0;position:relative;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-family:var(--serif);font-size:1.5rem;color:var(--green)}
-details[open] summary::after{content:"–"}
-details .answer{padding:0 0 20px;color:var(--soft);max-width:78ch}
-.conditions{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
-.conditions .mini{border:1px dashed #C4B48D;border-radius:14px;padding:18px;background:#fff8}
-.conditions b{display:block;margin-bottom:5px}
-.conditions p{font-size:.9rem}
-.final-cta{background:var(--green-dark);color:#F5EFE1;border-bottom:none;text-align:center}
-.final-cta h2{color:#fff;margin-right:auto;margin-left:auto}
-.final-cta h2 em{color:#A8D3C6}
-.final-cta p{color:#E0D7C3;margin-left:auto;margin-right:auto}
-.final-cta .hero-ctas{justify-content:center}
-.final-cta .btn-primary{background:var(--terra)}
-.final-cta .btn-primary:hover{background:var(--terra-dark)}
-.final-cta .btn-secondary{border-color:#91A89E;color:#F5EFE1}
-.final-cta .btn-secondary:hover{background:#ffffff12;color:#fff}
-footer{background:#122B24;color:#CFC5AC;padding:42px 0 112px;font-size:.9rem}
-footer .foot-grid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
-footer b{color:#fff;font-family:var(--serif);font-size:1.1rem}
-footer a{color:#D9EBE2}
-footer .links{display:flex;gap:18px;flex-wrap:wrap}
-.privacy{border:none;padding:58px 0}
-.sticky-mobile{display:none}
-.rv{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
-.rv.in{opacity:1;transform:none}
-
-/* responsive */
-@media(max-width:1020px){
-  .level-grid{grid-template-columns:repeat(3,1fr)}
-  nav.main a{padding-left:7px;padding-right:7px;font-size:.81rem}
-}
-@media(max-width:880px){
-  section{padding:64px 0}
-  .hero{padding-top:132px}
-  .hero-grid,.method-grid,.teacher-grid,.pricing-head{grid-template-columns:1fr}
-  .grid3,.steps,.conditions{grid-template-columns:1fr 1fr}
-  .grid2{grid-template-columns:1fr}
-  .packages{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}
-  .pack.featured{transform:none;order:-1}
-  .trustbar .wrap{grid-template-columns:repeat(2,1fr)}
-  .level-grid{grid-template-columns:repeat(2,1fr)}
-  .quiz-intro{grid-template-columns:1fr}
-  .why10,.diag-card{grid-template-columns:1fr}
-  .burger{display:block}
-  nav.main{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--paper2);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}
-  nav.main.open{display:flex}
-  nav.main a{padding:13px 14px;font-size:.95rem}
-  .btn-nav{display:none}
-  .sticky-mobile{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:350;background:rgba(22,68,57,.97);color:#fff;border-radius:17px;padding:10px 10px 10px 16px;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 14px 34px rgba(18,43,36,.35)}
-  .sticky-mobile small{display:block;color:#CDE1D8;font-size:.75rem;line-height:1.25}
-  .sticky-mobile b{font-size:.92rem;line-height:1.2}
-  .sticky-mobile a{flex:0 0 auto;background:#fff;color:var(--green-dark);text-decoration:none;font-family:var(--mono);font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700;padding:12px 15px;border-radius:999px}
-}
-@media(max-width:560px){
-  body{font-size:16px}
-  .wrap{padding:0 18px}
-  .hero-grid{gap:38px}
-  .grid3,.steps,.conditions,.level-grid,.options{grid-template-columns:1fr}
-  .trustbar .wrap{grid-template-columns:1fr 1fr;gap:14px}
-  .quiz-shell{padding:24px 18px}
-  .includes{columns:1}
-  .brand small{display:none}
-  .btn{width:100%}
-  .hero-ctas .btn{width:100%}
-  .quiz-actions .btn,.diag-card .btn,.why10 .btn{width:100%}
-  .teacher-card{transform:none}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important;animation:none!important}
-  .rv{opacity:1;transform:none}
-  .teacher-card,.spanish-note{transform:none}
-}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
@@ -375,7 +98,7 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
 
 <header class="site">
   <div class="head-in">
-    <a class="brand" href="#inicio" aria-label="Programas de Español com Jonathan — voltar ao início">
+    <a class="brand" href="#inicio">
       <span class="logo" aria-hidden="true">es</span>
       <span><b>Jonathan Mendoza</b><small>Programas de Español · Lic. en Educación</small></span>
     </a>
@@ -423,7 +146,7 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
               <div class="mono-big">JM</div>
               <p lang="es">«¡Hola! Soy Jonathan. Aprendamos español… sin portuñol.»</p>
             </div>
-            <img src="foto-jonathan.jpg" width="720" height="820" alt="Jonathan Mendoza, professor de espanhol online para brasileiros, durante uma aula particular por videochamada" fetchpriority="high" onerror="this.remove()">
+            <img src="foto-jonathan.jpg" width="720" height="820" alt="Jonathan Mendoza, professor de espanhol online para brasileiros, durante uma aula particular por videochamada" fetchpriority="high" decoding="async" data-remove-on-error>
           </div>
           <div class="teacher-caption">
             <div><b>Jonathan Mendoza</b><span>Licenciado em Educação · Especialista em Conteúdo Pedagógico Multimídia</span></div>
@@ -432,15 +155,15 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
         </div>
         <div class="spanish-note"><strong>ES · Demonstração rápida:</strong> <b lang="es">«Mucho gusto. ¿En qué puedo ayudarte hoy?»</b><br>Você entendeu? Ótimo. Agora vamos fazer você <strong>falar</strong> assim, sem travar.</div>
                 <div class="channel-links" aria-label="Redes sociais">
-          <a href="https://www.youtube.com/@idiomasweb" target="_blank" rel="noopener" data-track="hero_youtube" aria-label="YouTube">
+          <a href="https://www.youtube.com/@idiomasweb" target="_blank" rel="noopener noreferrer" data-track="hero_youtube" aria-label="YouTube">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .6 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.3.5 9.3.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5v-7l6.3 3.5-6.3 3.5Z"/></svg>
             YouTube
           </a>
-          <a href="https://www.instagram.com/idiomaswebespanol/" target="_blank" rel="noopener" data-track="hero_instagram" aria-label="Instagram">
+          <a href="https://www.instagram.com/idiomaswebespanol/" target="_blank" rel="noopener noreferrer" data-track="hero_instagram" aria-label="Instagram">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7Zm0 2h10c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3Zm11 1.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></svg>
             Instagram
           </a>
-          <a href="https://www.tiktok.com/@idiomaswebesp" target="_blank" rel="noopener" data-track="hero_tiktok" aria-label="TikTok">
+          <a href="https://www.tiktok.com/@idiomaswebesp" target="_blank" rel="noopener noreferrer" data-track="hero_tiktok" aria-label="TikTok">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14 3h2.2c.3 1.7 1.3 3.2 2.8 4.1 1 .6 2.1 1 3.3 1V10.5c-1.8 0-3.6-.5-5.1-1.5l-.1-.1V16a6 6 0 1 1-6-6c.4 0 .8 0 1.2.1V12.4a3.7 3.7 0 0 0-1.2-.2 3.8 3.8 0 1 0 3.8 3.8V3Z"/></svg>
             TikTok
           </a>
@@ -528,13 +251,13 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
         <div class="rv" aria-label="Amostra do material em espanhol">
           <article class="flash">
             <span class="tag">Material visual · A1</span>
-            <h4 lang="es">Presente y rutinas</h4>
+            <h3 lang="es">Presente y rutinas</h3>
             <div class="chips" lang="es"><span>ser</span><span>estar</span><span>tener</span><span>me levanto</span><span>desayuno</span><span>trabajo</span></div>
             <div class="formula" lang="es">«A mí me gusta viajar»</div>
           </article>
           <article class="flash">
             <span class="tag">Correção PT → ES · B1/B2</span>
-            <h4 lang="es">Matriz de corrección</h4>
+            <h3 lang="es">Matriz de corrección</h3>
             <div class="chips" lang="es"><span>muy ≠ mucho</span><span>por / para</span><span>falsos amigos</span><span>pretérito / imperfecto</span></div>
             <div class="formula" lang="es">Ver → entender → usar na conversa</div>
           </article>
@@ -548,7 +271,7 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
         </div>
       </div>
 
-      <article class="card" style="margin-top:28px">
+      <article class="card card-includes">
         <h3>Todo pacote inclui</h3>
         <ul class="includes">
           <li>Aulas individuais 1 a 1 de 60 minutos por videochamada</li>
@@ -576,29 +299,28 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
       <div class="teacher-grid">
         <div class="teacher-photo2 rv">
           <div class="photo-fallback" aria-hidden="true"><div class="mono-big">JM</div><p lang="es">Español con método — y con material que se ve.</p></div>
-          <img src="foto-jonathan.jpg" width="720" height="774" loading="lazy" alt="Retrato de Jonathan Mendoza, Licenciado em Educação e professor de espanhol online" onerror="this.remove()">
+          <img src="foto-jonathan.jpg" width="720" height="774" loading="lazy" alt="Retrato de Jonathan Mendoza, Licenciado em Educação e professor de espanhol online" decoding="async" data-remove-on-error>
         </div>
         <div class="rv">
-          <h3 style="font-size:1.8rem">Jonathan Mendoza</h3>
+          <h3 class="teacher-name">Jonathan Mendoza</h3>
           <p><strong>Licenciado em Educação</strong> · Especialista em Conteúdo Pedagógico Multimídia</p>
           <p>Aprender um idioma não precisa ser decorar listas infinitas de regras. Minha metodologia une rigor pedagógico, ferramentas interativas e recursos visuais feitos sob medida para que você avance com clareza, ritmo e confiança.</p>
           <p>Acompanho profissionais e estudantes a perder o medo de falar, superar a interferência do português e dominar o espanhol de uso real — da primeira conversa à precisão profissional do C1.</p>
                     <div class="channel-links" aria-label="Redes sociais">
-            <a href="https://www.youtube.com/@idiomasweb" target="_blank" rel="noopener" data-track="professor_youtube" aria-label="YouTube">
+            <a href="https://www.youtube.com/@idiomasweb" target="_blank" rel="noopener noreferrer" data-track="professor_youtube" aria-label="YouTube">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .6 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.3.5 9.3.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5v-7l6.3 3.5-6.3 3.5Z"/></svg>
               YouTube
             </a>
-            <a href="https://www.instagram.com/idiomaswebespanol/" target="_blank" rel="noopener" data-track="professor_instagram" aria-label="Instagram">
+            <a href="https://www.instagram.com/idiomaswebespanol/" target="_blank" rel="noopener noreferrer" data-track="professor_instagram" aria-label="Instagram">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7Zm0 2h10c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3Zm11 1.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></svg>
               Instagram
             </a>
-            <a href="https://www.tiktok.com/@idiomaswebesp" target="_blank" rel="noopener" data-track="professor_tiktok" aria-label="TikTok">
+            <a href="https://www.tiktok.com/@idiomaswebesp" target="_blank" rel="noopener noreferrer" data-track="professor_tiktok" aria-label="TikTok">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14 3h2.2c.3 1.7 1.3 3.2 2.8 4.1 1 .6 2.1 1 3.3 1V10.5c-1.8 0-3.6-.5-5.1-1.5l-.1-.1V16a6 6 0 1 1-6-6c.4 0 .8 0 1.2.1V12.4a3.7 3.7 0 0 0-1.2-.2 3.8 3.8 0 1 0 3.8 3.8V3Z"/></svg>
               TikTok
             </a>
           </div>
           <div class="hero-ctas">
-            <a class="btn btn-primary" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20garantir%20o%20pacote%20de%2010%20aulas%20(R%24%20500).%20%5Borigem%3A%20site-professor-pack10%5D" target="_blank" rel="noopener" data-wa="pack10" data-seccion="professor">Começar com o pacote de 10 →</a>
             <a class="btn btn-secondary" href="#teste">Primeiro, descobrir meu nível</a>
           </div>
         </div>
@@ -814,7 +536,7 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
           <div class="price">R$ 240</div>
           <div class="per">R$ 60 por aula · 4 × 60 min · 1 a 1 online</div>
           <ul><li>Material interativo incluído</li><li>Exercícios revisados no WhatsApp</li><li>Validade: 6 semanas</li><li>Pix, Wise ou a combinar</li></ul>
-          <a class="btn btn-secondary btn-block" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20come%C3%A7ar%20com%20o%20pacote%20de%204%20aulas%20(R%24%20240).%20Meu%20objetivo%20%C3%A9%3A%20%20%20.%20%5Borigem%3A%20site-pack4%5D" target="_blank" rel="noopener" data-wa="pack4" data-seccion="pacotes">Começar com 4 aulas</a>
+          <a class="btn btn-secondary btn-block" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20come%C3%A7ar%20com%20o%20pacote%20de%204%20aulas%20(R%24%20240).%20Meu%20objetivo%20%C3%A9%3A%20%20%20.%20%5Borigem%3A%20site-pack4%5D" target="_blank" rel="noopener noreferrer" data-wa="pack4" data-seccion="pacotes">Começar com 4 aulas</a>
         </article>
 
         <article class="pack featured rv">
@@ -825,8 +547,8 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
           <div class="per"><strong>R$ 50 por aula</strong> · 10 × 60 min · 1 a 1 online</div>
           <span class="save">Economize R$ 100 vs. aula avulsa de R$ 60</span>
           <ul><li>Material interativo incluído</li><li>Exercícios revisados no WhatsApp</li><li>Feedback ao final de cada aula</li><li>Validade: 12 semanas</li><li>Melhor preço por aula</li></ul>
-          <a class="btn btn-primary btn-block" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20garantir%20o%20pacote%20de%2010%20aulas%20(R%24%20500).%20Meu%20objetivo%20%C3%A9%3A%20%20%20.%20Posso%20fazer%20%20%20aula(s)%20por%20semana.%20%5Borigem%3A%20site-pack10%5D" target="_blank" rel="noopener" data-wa="pack10" data-seccion="pacotes">Garantir o pacote de 10 →</a>
-          <p class="cta-note" style="text-align:center">Você confirma disponibilidade e pagamento no WhatsApp, sem compromisso antes disso.</p>
+          <a class="btn btn-primary btn-block" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20garantir%20o%20pacote%20de%2010%20aulas%20(R%24%20500).%20Meu%20objetivo%20%C3%A9%3A%20%20%20.%20Posso%20fazer%20%20%20aula(s)%20por%20semana.%20%5Borigem%3A%20site-pack10%5D" target="_blank" rel="noopener noreferrer" data-wa="pack10" data-seccion="pacotes">Garantir o pacote de 10 →</a>
+          <p class="cta-note">Você confirma disponibilidade e pagamento no WhatsApp, sem compromisso antes disso.</p>
         </article>
 
         <article class="pack rv">
@@ -836,19 +558,19 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
           <div class="per">R$ 55 por aula · 8 × 60 min · 1 a 1 online</div>
           <span class="save">Economize R$ 40 (−8% por aula)</span>
           <ul><li>Material interativo incluído</li><li>Exercícios revisados no WhatsApp</li><li>Validade: 10 semanas</li><li>Pix, Wise ou a combinar</li></ul>
-          <a class="btn btn-secondary btn-block" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20o%20pacote%20de%208%20aulas%20(R%24%20440).%20Meu%20objetivo%20%C3%A9%3A%20%20%20.%20%5Borigem%3A%20site-pack8%5D" target="_blank" rel="noopener" data-wa="pack8" data-seccion="pacotes">Escolher 8 aulas</a>
+          <a class="btn btn-secondary btn-block" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20o%20pacote%20de%208%20aulas%20(R%24%20440).%20Meu%20objetivo%20%C3%A9%3A%20%20%20.%20%5Borigem%3A%20site-pack8%5D" target="_blank" rel="noopener noreferrer" data-wa="pack8" data-seccion="pacotes">Escolher 8 aulas</a>
         </article>
       </div>
 
       <div class="why10 rv">
         <div>
           <h3>Por que quase todo mundo fecha o de 10?</h3>
-          <p>São só <strong style="color:#fff">R$ 60 a mais</strong> que o pacote de 8: as duas aulas extras saem por R$ 30 cada, metade do preço avulso. É o formato de quem quer chegar longe sem parar todo mês para renovar.</p>
+          <p>São só <strong>R$ 60 a mais</strong> que o pacote de 8: as duas aulas extras saem por R$ 30 cada, metade do preço avulso. É o formato de quem quer chegar longe sem parar todo mês para renovar.</p>
         </div>
-        <a class="btn btn-primary" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20garantir%20o%20pacote%20de%2010%20aulas%20(R%24%20500).%20%5Borigem%3A%20site-porque10%5D" target="_blank" rel="noopener" data-wa="pack10" data-seccion="porque10">Quero o de 10 →</a>
+        <a class="btn btn-primary" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20garantir%20o%20pacote%20de%2010%20aulas%20(R%24%20500).%20%5Borigem%3A%20site-porque10%5D" target="_blank" rel="noopener noreferrer" data-wa="pack10" data-seccion="porque10">Quero o de 10 →</a>
       </div>
 
-      <div class="compare-mini" aria-label="Resumo dos preços">
+      <div class="compare-mini" tabindex="0" role="region" aria-label="Resumo dos preços">
         <table>
           <thead><tr><th>Opção</th><th>Aulas</th><th>Ideal para</th><th>Investimento</th><th>Por aula</th></tr></thead>
           <tbody>
@@ -892,14 +614,14 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
   <!-- ================= FINAL ================= -->
   <section class="final-cta" id="comecar">
     <div class="wrap">
-      <div class="kicker" style="justify-content:center;color:#A8D3C6">Próximo passo</div>
+      <div class="kicker">Próximo passo</div>
       <h2>Escolha seu pacote e <em>comece nesta semana</em>, no seu ritmo.</h2>
       <p class="lead">Conte seu objetivo e quantas aulas por semana você consegue fazer. Você recebe uma recomendação honesta de pacote — e só paga quando tudo estiver claro.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20garantir%20o%20pacote%20de%2010%20aulas%20(R%24%20500)%20e%20come%C3%A7ar%20nesta%20semana.%20Meu%20objetivo%20%C3%A9%3A%20%20%20.%20%5Borigem%3A%20site-final-pack10%5D" target="_blank" rel="noopener" data-wa="pack10" data-seccion="final">Garantir meu pacote no WhatsApp →</a>
         <a class="btn btn-secondary" href="#teste">Ainda não sei meu nível</a>
       </div>
-      <p class="small" style="color:#BFCEC5;margin-top:16px">Pacote de 10: R$ 500 · R$ 50/aula · Material incluído · Sem matrícula</p>
+      <p class="small">Pacote de 10: R$ 500 · R$ 50/aula · Material incluído · Sem matrícula</p>
     </div>
   </section>
 
@@ -907,7 +629,7 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
   <section class="privacy alt" id="privacidade">
     <div class="wrap">
       <div class="kicker">Privacidade · LGPD</div>
-      <h2 style="font-size:1.7rem">Seus dados, só para a sua aula</h2>
+      <h2>Seus dados, só para a sua aula</h2>
       <p>Responsável: <strong>Jonathan Mendoza — Programas de Español</strong>. Contato pelo WhatsApp desta página.</p>
       <p>O teste de nível funciona <strong>apenas no seu navegador</strong>: suas respostas não são enviadas nem armazenadas por este site. Elas só chegam ao Jonathan se você clicar voluntariamente em “Enviar meu resultado” pelo WhatsApp. Os dados que você compartilha na conversa (nome, objetivo, disponibilidade e resultado do teste) são usados unicamente para responder ao seu pedido, montar seu plano e prestar as aulas contratadas. Você pode pedir acesso, correção ou exclusão dessas informações a qualquer momento pela mesma conversa.</p>
       <p class="small">Links externos (WhatsApp, Instagram, YouTube e TikTok) seguem as políticas de privacidade das respectivas plataformas. Se ferramentas de medição (como Google Analytics ou Meta Pixel) forem ativadas nesta página, este aviso deverá ser atualizado e o consentimento correspondente será solicitado quando aplicável.</p>
@@ -926,157 +648,34 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
         <nav class="links foot-social" aria-label="Links do rodapé">
       <a href="#pacotes">Pacotes</a>
       <a href="#teste">Teste de nível</a>
+      <a href="teste.html">Teste de nível</a>
       <a href="#faq">Perguntas frequentes</a>
       <a href="#privacidade">Privacidade</a>
-      <a href="https://www.instagram.com/idiomaswebespanol/" target="_blank" rel="noopener" aria-label="Instagram">
+      <a href="https://www.instagram.com/idiomaswebespanol/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7Zm0 2h10c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3Zm11 1.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></svg>
         Instagram
       </a>
-      <a href="https://www.youtube.com/@idiomasweb" target="_blank" rel="noopener" aria-label="YouTube">
+      <a href="https://www.youtube.com/@idiomasweb" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .6 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.3.5 9.3.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5v-7l6.3 3.5-6.3 3.5Z"/></svg>
         YouTube
       </a>
-      <a href="https://www.tiktok.com/@idiomaswebesp" target="_blank" rel="noopener" aria-label="TikTok">
+      <a href="https://www.tiktok.com/@idiomaswebesp" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14 3h2.2c.3 1.7 1.3 3.2 2.8 4.1 1 .6 2.1 1 3.3 1V10.5c-1.8 0-3.6-.5-5.1-1.5l-.1-.1V16a6 6 0 1 1-6-6c.4 0 .8 0 1.2.1V12.4a3.7 3.7 0 0 0-1.2-.2 3.8 3.8 0 1 0 3.8 3.8V3Z"/></svg>
         TikTok
       </a>
-      <a href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20as%20aulas%20de%20espanhol.%20%5Borigem%3A%20site-rodape%5D" target="_blank" rel="noopener" data-wa="consulta" data-seccion="rodape" aria-label="WhatsApp">
+      <a href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20as%20aulas%20de%20espanhol.%20%5Borigem%3A%20site-rodape%5D" target="_blank" rel="noopener noreferrer" data-wa="consulta" data-seccion="rodape" aria-label="WhatsApp">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.4 17.7L2 22l4.4-1.4A11 11 0 0 0 12 22h.1A11 11 0 0 0 20.5 3.5ZM12.1 20a9.2 9.2 0 0 1-4.7-1.3l-.3-.2-2.6.8.9-2.5-.2-.3A9.2 9.2 0 1 1 12 20Zm5-6.9c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.8-.1-.3 0-.4.1-.5l.5-.6.2-.4c.1-.1 0-.3 0-.5l-.9-2c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3Z"/></svg>
         WhatsApp
       </a>
     </nav>
   </div>
-  <div class="wrap" style="margin-top:24px"><span>© <span id="year">2026</span> Jonathan Mendoza. Feito para brasileiros falarem espanhol sem portunhol.</span></div>
+  <div class="wrap foot-copy"><span>© <span id="year">2026</span> Jonathan Mendoza. Feito para brasileiros falarem espanhol sem portunhol.</span></div>
 </footer>
 
 <div class="sticky-mobile" role="region" aria-label="Ação rápida">
   <div><small>Pacote 10 · R$ 500</small><b>R$ 50 por aula particular</b></div>
-  <a href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20garantir%20o%20pacote%20de%2010%20aulas%20(R%24%20500).%20%5Borigem%3A%20site-sticky-mobile%5D" target="_blank" rel="noopener" data-wa="pack10" data-seccion="sticky-mobile">Garantir →</a>
+  <a href="https://wa.me/553299092071?text=Ol%C3%A1%2C%20Jonathan!%20Quero%20garantir%20o%20pacote%20de%2010%20aulas%20(R%24%20500).%20%5Borigem%3A%20site-sticky-mobile%5D" target="_blank" rel="noopener noreferrer" data-wa="pack10" data-seccion="sticky-mobile">Garantir →</a>
 </div>
-
-<script>
-/* =========================================================
-   CONFIGURAÇÃO — preencher apenas se for usar (vazio = desligado)
-   GA4_ID: ex. "G-XXXXXXXXXX"
-   META_PIXEL_ID: ex. "1234567890"
-   YOUTUBE_VIDEO_ID: apenas o ID do vídeo de apresentação
-   Atenção LGPD: ativar medição exige atualizar o aviso de
-   privacidade e, quando aplicável, coletar consentimento.
-   ========================================================= */
-const CONFIG = {
-  GA4_ID: "",
-  META_PIXEL_ID: "",
-  YOUTUBE_VIDEO_ID: "",
-  WHATSAPP_NUMBER: "553299092071"
-};
-
-(function initMeasurement(){
-  if (CONFIG.GA4_ID) {
-    const s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CONFIG.GA4_ID);
-    document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function(){ window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    window.gtag("config", CONFIG.GA4_ID, { anonymize_ip: true });
-  }
-  if (CONFIG.META_PIXEL_ID) {
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-      n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
-      (window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
-    window.fbq("init", CONFIG.META_PIXEL_ID);
-    window.fbq("track", "PageView");
-  }
-})();
-
-function track(eventName, params){
-  params = params || {};
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push(Object.assign({ event: eventName }, params));
-  if (typeof window.gtag === "function") window.gtag("event", eventName, params);
-  if (eventName === "clic_whatsapp" && typeof window.fbq === "function") {
-    window.fbq("track", "Lead", { content_name: params.pack || "whatsapp", content_category: params.seccion || "" });
-  }
-}
-
-/* Vídeo de apresentação opcional (só carrega com ID configurado) */
-(function optionalVideo(){
-  const slot = document.getElementById("videoSlot");
-  if (!slot || !CONFIG.YOUTUBE_VIDEO_ID || !/^[A-Za-z0-9_-]{6,20}$/.test(CONFIG.YOUTUBE_VIDEO_ID)) return;
-  const frame = document.createElement("iframe");
-  frame.width = "100%"; frame.height = "260";
-  frame.style.cssText = "border:0;border-radius:16px;margin-top:16px;background:#000";
-  frame.src = "https://www.youtube-nocookie.com/embed/" + CONFIG.YOUTUBE_VIDEO_ID;
-  frame.title = "Vídeo de apresentação de Jonathan Mendoza";
-  frame.loading = "lazy";
-  frame.allow = "accelerometer; encrypted-media; picture-in-picture";
-  frame.allowFullscreen = true;
-  slot.appendChild(frame);
-})();
-
-/* Barra de progresso + seção ativa (otimizado com rAF) */
-(function scrollFx(){
-  const bar = document.getElementById("progress");
-  const sections = [...document.querySelectorAll("section[id]")];
-  const navLinks = [...document.querySelectorAll("#mainNav a")];
-  let ticking = false;
-  function update(){
-    ticking = false;
-    const h = document.documentElement;
-    const max = h.scrollHeight - h.clientHeight;
-    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
-    let current = null;
-    sections.forEach(function(s){ if (h.scrollTop >= s.offsetTop - 160) current = s.id; });
-    navLinks.forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === "#" + current); });
-  }
-  window.addEventListener("scroll", function(){
-    if (!ticking){ ticking = true; requestAnimationFrame(update); }
-  }, { passive:true });
-  update();
-})();
-
-/* Menu móvel acessível */
-(function mobileMenu(){
-  const burger = document.getElementById("burger");
-  const nav = document.getElementById("mainNav");
-  if (!burger || !nav) return;
-  function setOpen(open){
-    nav.classList.toggle("open", open);
-    burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
-    burger.textContent = open ? "✕" : "☰";
-  }
-  burger.addEventListener("click", function(){ setOpen(!nav.classList.contains("open")); });
-  nav.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ setOpen(false); }); });
-  document.addEventListener("keydown", function(e){
-    if (e.key === "Escape" && nav.classList.contains("open")){ setOpen(false); burger.focus(); }
-  });
-})();
-
-/* Revelar elementos ao rolar */
-(function reveal(){
-  const els = document.querySelectorAll(".rv");
-  if (!("IntersectionObserver" in window)) { els.forEach(function(el){ el.classList.add("in"); }); return; }
-  const io = new IntersectionObserver(function(entries){
-    entries.forEach(function(x){
-      if (x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); }
-    });
-  }, { threshold: 0.08 });
-  els.forEach(function(el){ io.observe(el); });
-})();
-
-/* Medição de cliques importantes (WhatsApp e navegação comercial) */
-document.querySelectorAll("[data-wa]").forEach(function(a){
-  a.addEventListener("click", function(){
-    track("clic_whatsapp", { pack: a.dataset.wa, seccion: a.dataset.seccion || "", pagina: location.pathname });
-  });
-});
-document.querySelectorAll("[data-track]").forEach(function(a){
-  a.addEventListener("click", function(){ track("clic_site", { elemento: a.dataset.track, pagina: location.pathname }); });
-});
 
 /* ============ TESTE DE NÍVEL ============ */
 (function levelTest(){
